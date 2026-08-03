@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Payment Successful · A₹Pay</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/gateway.css">
+
+  <style>
+    .success-card {
+      max-width: 820px;
+      margin: 35px auto;
+      text-align: center;
+    }
+
+    .success-circle {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      background: #e3f8e8;
+      color: #16833b;
+      display: grid;
+      place-items: center;
+      font-size: 62px;
+      font-weight: 900;
+      animation: successPop .65s ease;
+    }
+
+    .success-title {
+      animation: fadeUp .6s ease;
+    }
+
+    .confirm-box {
+      margin: 20px 0;
+      padding: 16px;
+      border-radius: 10px;
+      background: #f5fbf6;
+      border: 1px solid #ccebd3;
+    }
+
+    .receipt-mini {
+      text-align: left;
+      margin-top: 18px;
+    }
+
+    .receipt-mini .receipt-row {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .result-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 35, .55);
+      display: grid;
+      place-items: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: .35s;
+    }
+
+    .result-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .result-modal {
+      background: #fff;
+      border-radius: 18px;
+      padding: 30px;
+      max-width: 420px;
+      width: calc(100% - 30px);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .22);
+    }
+
+    @keyframes successPop {
+      0% {
+        transform: scale(.3);
+        opacity: 0;
+      }
+
+      70% {
+        transform: scale(1.1);
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="gateway-page">
+    <div class="container">
+
+      <div class="gateway-card success-card">
+
+        <div class="success-circle">✓</div>
+
+        <h1 class="success-title">
+          Payment Successfully Received
+        </h1>
+
+        <p class="muted">
+          A₹Pay has completed the simulated payment verification and notified the merchant.
+        </p>
+
+        <div class="amount-box">
+          <span>Paid Amount</span><br>
+          <strong id="amount">₹0</strong>
+        </div>
+
+        <div class="confirm-box">
+          <b>✓ Payment confirmation received</b><br>
+          <span class="muted">
+            Order confirmation message will appear shortly.
+          </span>
+        </div>
+
+        <div class="receipt-mini" id="summary"></div>
+
+        <div class="actions" style="justify-content:center;margin-top:22px">
+          <a class="btn btn-primary" href="receipt.html">View Full Receipt</a>
+
+          <a class="btn btn-outline" href="../account/orders.html">
+            Order Status
+          </a>
+
+          <a class="btn btn-secondary" href="../index.html">
+            Continue Shopping
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer" data-footer></footer>
+
+  <div class="result-overlay show" id="orderPopup">
+
+    <div class="result-modal" style="text-align:center">
+
+      <div class="success-tick">✓</div>
+
+      <h2>Order Confirmation</h2>
+
+      <p class="muted">
+        Your order has been successfully placed in the A₹Pay demo store.
+      </p>
+
+      <button class="btn btn-primary btn-block" id="popupOrder">
+        View Order
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+    window.APP_ROOT = '../';
+  </script>
+
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/app.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      if (!Auth.requireCustomer()) return;
+
+      const t = Store.get('apay_last_txn', {});
+
+      qs('#amount').textContent = money(t.amount || 0);
+
+      qs('#summary').innerHTML = `
+        <div class="receipt-row">
+          <span>Transaction ID</span>
+          <strong>${t.id || '—'}</strong>
+        </div>
+
+        <div class="receipt-row">
+          <span>Order ID</span>
+          <strong>${t.orderId || '—'}</strong>
+        </div>
+
+        <div class="receipt-row">
+          <span>Customer</span>
+          <span>${t.customer || '—'}</span>
+        </div>
+
+        <div class="receipt-row">
+          <span>Payment Method</span>
+          <span>${t.method || '—'}${t.detail ? ' · ' + t.detail : ''}</span>
+        </div>
+
+        <div class="receipt-row">
+          <span>Date & Time</span>
+          <span>${t.dateLabel || '—'}</span>
+        </div>
+
+        <div class="receipt-row">
+          <span>Status</span>
+          <span class="badge badge-success">SUCCESS</span>
+        </div>
+      `;
+
+      qs('#popupOrder').onclick = () => {
+        location.href = '../account/orders.html';
+      };
+
+      const popup = qs('#orderPopup');
+
+      popup?.classList.remove('show');
+
+      setTimeout(() => {
+        popup?.classList.add('show');
+      }, 1200);
+
+      setTimeout(() => {
+        popup?.classList.remove('show');
+      }, 6500);
+
+    });
+  </script>
+
+</body>
+
+</html>

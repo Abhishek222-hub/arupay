@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Login · A₹Pay</title>
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+
+</head>
+
+<body>
+
+    <header class="navbar" data-navbar></header>
+
+
+    <main class="auth-page">
+
+        <div class="container">
+
+            <div class="auth-box">
+
+                <div class="auth-logo">
+
+                    <div class="brand-mark">
+                        ₹
+                    </div>
+
+                    <h2>
+                        Login to A₹Bazaar
+                    </h2>
+
+                    <p class="muted">
+                        Only registered customers can login and continue to purchase.
+                    </p>
+
+                </div>
+
+
+                <div id="message"></div>
+
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label>
+                            Email / Login ID
+                        </label>
+
+                        <input
+                            id="email"
+                            type="email"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <input
+                            id="password"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button class="btn btn-primary btn-block">
+                        Login
+                    </button>
+
+                </form>
+
+
+                <div class="auth-switch">
+
+                    New customer?
+
+                    <a href="register.html">
+                        Register first
+                    </a>
+
+                </div>
+
+
+                <div
+                    class="notice small"
+                    style="margin-top:15px"
+                >
+
+                    Merchant demo is separate:
+
+                    <a href="merchant/login.html">
+                        Merchant Login
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+   
+    
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer
+    class="footer"
+    data-footer
+>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <!-- A₹Pay information -->
+
+            <div class="footer-brand">
+
+                <div class="footer-logo">
+
+                    <span class="brand-mark">
+                        ₹
+                    </span>
+
+                    <strong>
+                       A₹Bazaar
+                    </strong>
+
+                </div>
+
+
+                <p>
+
+                    Educational ecommerce and
+                    payment-gateway simulation
+                    for understanding the complete
+                    online payment lifecycle.
+
+                </p>
+
+
+                <span class="footer-demo-badge">
+
+                    Academic Demo · No real payment
+
+                </span>
+
+            </div>
+
+
+
+            <!-- Shop links -->
+
+            <div>
+
+                <h3>
+                    Shop
+                </h3>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="products.html">
+                    All Products
+                </a>
+
+                <a href="products.html?category=Fashion">
+                    Fashion
+                </a>
+
+                <a href="products.html?category=Mobiles">
+                    Mobiles
+                </a>
+
+                <a href="products.html?category=Electronics">
+                    Electronics
+                </a>
+
+                <a href="cart.html">
+                    Cart
+                </a>
+
+            </div>
+
+
+
+            <!-- Customer links -->
+
+            <div>
+
+                <h3>
+                    Customer
+                </h3>
+
+                <a href="account/profile.html">
+                    Profile
+                </a>
+
+                <a href="account/orders.html">
+                    My Orders
+                </a>
+
+                <a href="account/cards.html">
+                    My Cards
+                </a>
+
+                <a href="account/wishlist.html">
+                    Wishlist
+                </a>
+
+                <a href="account/customer-care.html">
+                    Customer Care
+                </a>
+
+            </div>
+
+
+
+            <!-- Payment/Admin links -->
+
+            <div>
+
+                <h3>
+                    Payment & Admin
+                </h3>
+
+                <a href="gateway/workflow.html">
+                    Payment Flow
+                </a>
+
+                <a href="gateway/payment-method.html">
+                    Payment Methods
+                </a>
+
+                <a href="dashboard/login.html">
+                    A₹Pay Admin
+                </a>
+
+                <a href="dashboard/transactions.html">
+                    Transactions
+                </a>
+
+                <a href="dashboard/analytics.html">
+                    Analytics
+                </a>
+
+                <a href="dashboard/settlement.html">
+                    Settlement
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 A₹Pay · Final Year Semester Project
+            </span>
+
+            <span>
+                Simulation only · No real money is processed
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+    <script>
+
+        window.APP_ROOT = '';
+
+    </script>
+
+
+    <script src="assets/js/storage.js"></script>
+
+    <script src="assets/js/api.js"></script>
+
+    <script src="assets/js/auth.js"></script>
+
+    <script src="assets/js/app.js"></script>
+
+
+    <script>
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            () => {
+
+                const p =
+                    new URLSearchParams(location.search);
+
+
+                if (p.get('registered')) {
+
+                    qs('#message').innerHTML =
+                        '<div class="notice">Registration complete. Login with your new credentials.</div>';
+
+                }
+
+
+                qs('#loginForm').addEventListener(
+                    'submit',
+                    e => {
+
+                        e.preventDefault();
+
+
+                        const r = Auth.login(
+                            qs('#email').value,
+                            qs('#password').value
+                        );
+
+
+                        if (!r.ok) {
+
+                            toast(r.message);
+
+                            return;
+
+                        }
+
+
+                        const next = p.get('next');
+
+
+                        location.href =
+                            next || 'index.html';
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

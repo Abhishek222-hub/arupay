@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>A₹Pay Payment Gateway</title>
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/navbar.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/gateway.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+</head>
+
+<body>
+    <main class="gateway-page">
+        <div class="container">
+
+            <div class="gateway-top">
+                <div class="gateway-title">
+                    <h1>Complete Payment</h1>
+                    <span class="secure-badge">🔒 100% Arupay Gateway Secure</span>
+                </div>
+
+                <div class="gateway-steps">
+                    <div class="gateway-step active">
+                        <div class="circle">1</div>
+                        Payment Request
+                    </div>
+
+                    <div class="gateway-step">
+                        <div class="circle">2</div>
+                        Payment Method
+                    </div>
+
+                    <div class="gateway-step">
+                        <div class="circle">3</div>
+                        Verification
+                    </div>
+
+                    <div class="gateway-step">
+                        <div class="circle">4</div>
+                        Processing
+                    </div>
+
+                    <div class="gateway-step">
+                        <div class="circle">5</div>
+                        Result
+                    </div>
+                </div>
+            </div>
+
+            <div class="gateway-layout">
+
+                <section class="gateway-card">
+                    <h2>Step 1 — Payment Request</h2>
+
+                    <p class="muted">
+                        The merchant sends the order amount and customer information to the A₹Pay payment gateway.
+                    </p>
+
+                    <div class="amount-box">
+                        <span>Amount requested by merchant</span>
+                        <br>
+                        <strong id="amount">₹0</strong>
+                    </div>
+
+                    <div class="order-mini" id="orderInfo"></div>
+
+                    <button class="btn btn-primary btn-block" id="continue">
+                        Proceed to Payment
+                    </button>
+
+                    <div class="gateway-note">
+                        <b>Gateway concept:</b>
+                        The gateway receives the payment request, identifies the order and prepares the customer for secure payment. No real bank or money transfer occurs here.
+                    </div>
+                </section>
+
+                <aside class="gateway-card">
+                    <h3>Payment Flow</h3>
+
+                    <div>🛒 Merchant checkout</div>
+                    <div>↓</div>
+
+                    <div><b>A₹Pay Gateway</b></div>
+                    <div>↓</div>
+
+                    <div>💳 Choose payment method</div>
+                    <div>↓</div>
+
+                    <div>🔐 Verify customer</div>
+                    <div>↓</div>
+
+                    <div>⚙️ Process transaction</div>
+                    <div>↓</div>
+
+                    <div>✅ Payment result</div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" data-footer></footer>
+
+    <script>window.APP_ROOT = "../";</script>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/app.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const c = Store.get("apay_checkout", {});
+
+            qs("#amount").textContent = money(c.amount || 0);
+
+            qs("#orderInfo").innerHTML = `
+                <div class="order-row">
+                    <span>Customer</span>
+                    <b>${c.customer || "Demo Customer"}</b>
+                </div>
+
+                <div class="order-row">
+                    <span>Merchant</span>
+                    <b>A₹Pay Demo Store</b>
+                </div>
+
+                <div class="order-row">
+                    <span>Order items</span>
+                    <b>${(c.items || []).length}</b>
+                </div>
+            `;
+
+            qs("#continue").onclick = () => location.href = "payment-request.html";
+        });
+    </script>
+
+</body>
+
+</html>

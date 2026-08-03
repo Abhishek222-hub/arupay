@@ -1,0 +1,30 @@
+:root{--primary:#6c4df6;--primary-dark:#5137d8;--bg:#f7f8fc;--surface:#fff;--text:#171923;--muted:#6b7280;--border:#e7e8ef;--success:#16845b;--danger:#c73535;--warning:#b66b00;--shadow:0 10px 30px rgba(22,24,40,.08);--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}.container{width:min(1160px,calc(100% - 32px));margin:auto}.page{padding:40px 0 70px}.section{padding:64px 0}.grid{display:grid;gap:20px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}.muted{color:var(--muted)}.small{font-size:13px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:800;color:var(--primary)}h1,h2,h3{line-height:1.15;margin:0 0 12px}h1{font-size:clamp(34px,5vw,60px)}h2{font-size:32px}h3{font-size:20px}p{margin:0 0 12px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-dark)}.btn-secondary{background:#efefff;color:var(--primary)}.btn-outline{background:#fff;border:1px solid var(--border)}.btn-danger{background:#fff0f0;color:var(--danger)}.btn-block{width:100%}.actions{display:flex;gap:10px;flex-wrap:wrap}.price{font-size:24px;font-weight:800}.form-group{display:grid;gap:7px;margin-bottom:15px}label{font-weight:700;font-size:14px}input,select{width:100%;border:1px solid var(--border);border-radius:10px;padding:12px;background:#fff;outline:none}input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #6c4df61a}.empty{text-align:center;padding:50px 20px}.badge{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800}.badge-success{background:#e8f8f1;color:var(--success)}.badge-danger{background:#ffecec;color:var(--danger)}.badge-warning{background:#fff5df;color:var(--warning)}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:13px;border-bottom:1px solid var(--border);white-space:nowrap}.table th{font-size:12px;color:var(--muted);text-transform:uppercase}.toast{position:fixed;right:20px;bottom:20px;z-index:100;background:#171923;color:#fff;padding:13px 17px;border-radius:10px;box-shadow:var(--shadow);animation:slideIn .25s ease}.hidden{display:none!important}
+@media(max-width:800px){.two,.three,.four{grid-template-columns:1fr 1fr}.page{padding-top:25px}}
+@media(max-width:560px){.container{width:min(100% - 22px,1160px)}.two,.three,.four{grid-template-columns:1fr}.card{padding:17px}h2{font-size:27px}}
+
+/* PROFESSIONAL UI POLISH — visual only */
+:root{
+  --primary:#5b45e6;
+  --primary-dark:#4630c9;
+  --bg:#f4f6fb;
+  --surface:#ffffff;
+  --text:#151827;
+  --muted:#687083;
+  --border:#e4e7ef;
+  --shadow:0 12px 32px rgba(25,31,55,.07);
+  --shadow-lg:0 20px 55px rgba(25,31,55,.11);
+  --radius:16px;
+}
+body{background:linear-gradient(180deg,#f7f8fc 0%,#f3f5fa 100%)}
+.card{border-color:#e5e8f0;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover{box-shadow:var(--shadow-lg);border-color:#dfe2ec}
+.btn{min-height:42px;box-shadow:0 3px 10px rgba(30,35,60,.05)}
+.btn-primary{background:linear-gradient(135deg,#5b45e6,#765cf7);box-shadow:0 8px 18px rgba(91,69,230,.2)}
+.btn-primary:hover{background:linear-gradient(135deg,#5038d4,#6d52ed);box-shadow:0 10px 24px rgba(91,69,230,.26)}
+input,select{border-color:#dfe3ec;min-height:44px;transition:border-color .2s ease,box-shadow .2s ease}
+.table-wrap{border:1px solid #e6e8ef;border-radius:13px;background:#fff}
+.table th{background:#f8f9fc;padding-top:14px;padding-bottom:14px}
+.table tbody tr{transition:background .16s ease}
+.table tbody tr:hover{background:#faf9ff}

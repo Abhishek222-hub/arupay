@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment Method · A₹Pay</title>
+<link rel="stylesheet" href="../assets/css/global.css">
+<link rel="stylesheet" href="../assets/css/navbar.css">
+<link rel="stylesheet" href="../assets/css/footer.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/gateway.css">
+<style>
+.payment-method-layout {
+  display:grid;
+  grid-template-columns:292px minmax(0,1fr) 350px;
+  gap:0;
+  background:#fff;
+  border:1px solid #e2e3e8;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 35px rgba(30,30,50,.08);
+  margin-top:22px;
+  min-height:640px
+}
+.payment-method-list {
+  border-right:1px solid #e6e6eb;
+  background:#fff
+}
+.payment-method-list h3 {
+  padding:22px 20px;
+  margin:0;
+  border-bottom:1px solid #ededf1;
+  font-size:17px;
+  font-weight:800;
+  color:#202027
+}
+.method-row {
+  position:relative;
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding:19px 18px;
+  cursor:pointer;
+  border:0;
+  border-bottom:1px solid #ededf1;
+  width:100%;
+  text-align:left;
+  background:#fff;
+  color:#25252c;
+  transition:background .18s ease,box-shadow .18s ease
+}
+.method-row:hover {
+  background:#faf9ff
+}
+.method-row.selected {
+  background:#f3f1ff;
+  box-shadow:inset 4px 0 0 #5b45e6
+}
+.method-row.selected .method-icon {
+  background:#e5e0ff;
+  color:#573be2;
+  border-color:#d8d0ff
+}
+.method-icon {
+  flex:0 0 40px;
+  width:40px;
+  height:40px;
+  border:1px solid #e2e2e7;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-size:19px;
+  font-weight:800;
+  background:#fafafa;
+  color:#42424b
+}
+.method-row b {
+  font-size:14px;
+  line-height:1.25
+}
+.method-row small {
+  display:block;
+  color:#777985;
+  margin-top:5px;
+  font-size:12px;
+  line-height:1.3
+}
+.payment-center {
+  padding:30px;
+  background:#f5f6f8;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.payment-popup {
+  width:min(640px,100%);
+  background:#fff;
+  border:1px solid #e0e1e7;
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 12px 30px rgba(25,25,45,.08)
+}
+.payment-popup h2 {
+  margin:0 0 5px;
+  font-size:25px;
+  letter-spacing:-.3px;
+  color:#1f2026
+}
+.payment-popup>div:first-child {
+  padding-bottom:18px;
+  border-bottom:1px solid #eeeeF2
+}
+.payment-popup .amount-box {
+  border:1px solid #e1e2ea;
+  border-radius:12px;
+  padding:15px 18px;
+  margin:20px 0;
+  text-align:center;
+  background:#fafaff;
+  color:#62636d;
+  font-size:13px
+}
+.payment-popup .amount-box strong {
+  display:block;
+  margin-top:4px;
+  font-size:25px;
+  color:#22232a
+}
+.payment-option {
+  display:none
+}
+.payment-option.active {
+  display:block
+}
+.payment-option h3 {
+  font-size:18px;
+  margin:0 0 8px;
+  color:#25262d
+}
+.payment-option label {
+  display:block;
+  font-weight:750;
+  font-size:13px;
+  margin:15px 0 7px;
+  color:#34353d
+}
+.payment-option input,.payment-option select {
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #d9dae2;
+  border-radius:9px;
+  box-sizing:border-box;
+  background:#fff;
+  color:#25262d;
+  outline:none
+}
+.payment-option input:focus,.payment-option select:focus {
+  border-color:#6750e8;
+  box-shadow:0 0 0 3px rgba(103,80,232,.10)
+}
+.app-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:14px 0
+}
+.app-grid button {
+  border:1px solid #dedfe5;
+  border-radius:9px;
+  background:#fff;
+  padding:11px 6px;
+  font-weight:750;
+  cursor:pointer;
+  color:#33343b
+}
+.app-grid button:hover,.app-grid button.active {
+  border-color:#6048e8;
+  background:#f3f0ff;
+  color:#5038cc
+}
+.qr-box {
+  width:190px;
+  height:190px;
+  border:10px solid #fff;
+  box-shadow:0 0 0 1px #d9dae0,0 8px 22px rgba(0,0,0,.08);
+  border-radius:8px;
+  margin:20px auto;
+  background:repeating-linear-gradient(45deg,#111 0 3px,#fff 3px 6px),repeating-linear-gradient(-45deg,transparent 0 4px,#111 4px 7px);
+  background-blend-mode:multiply
+}
+.qr-actions {
+  text-align:center
+}
+.qr-actions .btn {
+  min-width:170px
+}
+.demo-note {
+  margin-top:14px;
+  padding:13px 14px;
+  border-radius:10px;
+  background:#f6f7fa;
+  border:1px solid #e6e7eb;
+  font-size:13px;
+  line-height:1.55;
+  color:#53545e
+}
+.payment-popup-actions {
+  display:flex;
+  gap:10px;
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1px solid #eeeeF2
+}
+.payment-popup-actions button {
+  flex:1;
+  min-height:44px
+}
+.price-side {
+  padding:26px 24px;
+  background:#fff;
+  border-left:1px solid #e6e6eb
+}
+.price-side h2 {
+  font-size:19px;
+  margin:0 0 20px;
+  color:#202127
+}
+.price-side .summary-row {
+  padding:9px 0;
+  color:#555761
+}
+.price-side hr {
+  border:0;
+  border-top:1px dashed #dfe0e5;
+  margin:14px 0
+}
+.price-side .total {
+  font-size:23px;
+  color:#2455d6;
+  padding-top:14px
+}
+.price-side .total span {
+  color:#25262d;
+  font-size:15px
+}
+.price-side .notice {
+  background:#f6f7fb;
+  border:1px solid #e7e8ed;
+  border-radius:10px;
+  padding:13px;
+  font-size:12px;
+  line-height:1.55;
+  color:#5c5d66
+}
+.method-badge {
+  display:inline-flex;
+  padding:5px 9px;
+  border-radius:999px;
+  background:#f0edff;
+  color:#5b45e6;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.3px
+}
+@media(max-width:1100px) {
+  .payment-method-layout {
+    grid-template-columns:245px minmax(0,1fr) 300px
+  }
+  .payment-center {
+    padding:22px
+  }
+  .payment-popup {
+    padding:23px
+  }
+}
+@media(max-width:900px) {
+  .payment-method-layout {
+    grid-template-columns:220px minmax(0,1fr)
+  }
+  .price-side {
+    grid-column:1/-1;
+    border-left:0;
+    border-top:1px solid #e6e6eb;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 28px
+  }
+  .price-side h2,.price-side hr,.price-side .total,.price-side .notice {
+    grid-column:1/-1
+  }
+}
+@media(max-width:650px) {
+  .payment-method-layout {
+    grid-template-columns:1fr
+  }
+  .payment-method-list {
+    border-right:0
+  }
+  .payment-method-list h3 {
+    padding:16px
+  }
+  .method-row {
+    display:inline-flex;
+    width:50%;
+    box-sizing:border-box;
+    vertical-align:top
+  }
+  .payment-center {
+    padding:14px
+  }
+  .payment-popup {
+    padding:18px;
+    border-radius:14px
+  }
+  .app-grid {
+    grid-template-columns:1fr 1fr
+  }
+  .price-side {
+    grid-column:auto;
+    display:block;
+    padding:20px
+  }
+  .price-side hr {
+    margin:14px 0
+  }
+  .payment-popup-actions {
+    flex-direction:column
+  }
+  .payment-popup-actions button {
+    width:100%
+  }
+  .qr-box {
+    width:165px;
+    height:165px
+  }
+}
+</style>
+</head>
+<body>
+<main class="gateway-page"><div class="container">
+<div class="gateway-top">
+<div class="gateway-title"><h1>Complete Payment</h1><span class="secure-badge">🔒 Arupay Gateway Secure</span></div>
+<div class="gateway-steps"><div class="gateway-step done"><div class="circle">✓</div>Request</div><div class="gateway-step active"><div class="circle">2</div>Method</div><div class="gateway-step"><div class="circle">3</div>Verify</div><div class="gateway-step"><div class="circle">4</div>Process</div><div class="gateway-step"><div class="circle">5</div>Result</div></div>
+</div>
+<div class="payment-method-layout">
+<section class="payment-method-list">
+<h3>Payment Methods</h3>
+<button class="method-row selected" data-method="QR Scan" type="button"><span class="method-icon">▣</span><span><b>QR Scan</b><small>Scan demo QR</small></span></button>
+<button class="method-row" data-method="UPI ID" type="button"><span class="method-icon">↔</span><span><b>UPI ID</b><small>Pay using UPI ID</small></span></button>
+<button class="method-row" data-method="Card Pay" type="button"><span class="method-icon">▤</span><span><b>Card Pay</b><small>Credit / Debit Card</small></span></button>
+<button class="method-row" data-method="EMI" type="button"><span class="method-icon">%</span><span><b>EMI</b><small>Demo EMI option</small></span></button>
+<button class="method-row" data-method="COD" type="button"><span class="method-icon">₹</span><span><b>Cash on Delivery</b><small>Pay on delivery</small></span></button>
+</section>
+<section class="payment-center">
+<div class="payment-popup">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2 id="centerTitle">QR Scan</h2><span class="method-badge">SIMULATION</span></div><strong id="centerAmount">₹0</strong></div>
+<div class="amount-box">Total payment amount <strong id="amount">₹0</strong></div>
+<div class="payment-option active" data-option="QR Scan">
+<h3>Scan / Generate QR Code</h3><p class="muted small">This QR is only a visual simulation. It is not connected to a real UPI network or bank.</p><div class="qr-box" aria-label="Demo QR code"></div><div class="qr-actions"><button class="btn btn-secondary" id="scanBtn" type="button">📷 Scan QR</button><p class="muted small" id="scanStatus">Ready for demo QR scanning.</p></div>
+</div>
+<div class="payment-option" data-option="UPI ID">
+<h3>Pay using UPI ID</h3><label for="upiId">UPI ID</label><input id="upiId" placeholder="student@upi" autocomplete="off"><p class="muted small">Example: student@upi or demo@upi.</p>
+<div class="app-grid"><button type="button" data-app="PhonePe">PhonePe</button><button type="button" data-app="Google Pay">Google Pay</button><button type="button" data-app="Paytm">Paytm</button><button type="button" data-app="BHIM">BHIM</button></div>
+</div>
+<div class="payment-option" data-option="Card Pay">
+<h3>Credit / Debit Card</h3><label for="cardName">Cardholder name</label><input id="cardName" placeholder="Demo Customer"><label for="cardNumber">Card number</label><input id="cardNumber" inputmode="numeric" maxlength="19" placeholder="4111 1111 1111 1111"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="expiry">Expiry</label><input id="expiry" placeholder="12/30" maxlength="5"></div><div><label for="cvv">CVV</label><input id="cvv" inputmode="numeric" maxlength="3" placeholder="123"></div></div>
+</div>
+<div class="payment-option" data-option="EMI">
+<h3>EMI Payment</h3><label for="emiPlan">Choose EMI plan</label><select id="emiPlan"><option value="3 months">3 months · Demo EMI</option><option value="6 months">6 months · Demo EMI</option><option value="9 months">9 months · Demo EMI</option><option value="12 months">12 months · Demo EMI</option></select><div class="demo-note">EMI is enabled as an academic simulation. No lender, credit check, or real EMI transaction is performed.</div>
+</div>
+<div class="payment-option" data-option="COD">
+<h3>Cash on Delivery</h3><div class="demo-note"><b>Cash on Delivery selected.</b><br>You will pay the order amount when the product is delivered. This is a browser-only simulation.</div>
+</div>
+<div class="payment-popup-actions"><button class="btn btn-secondary" id="changeMethod" type="button">Change Method</button><button class="btn btn-primary" id="continue" type="button">Continue to Verification</button></div>
+</div>
+</section>
+<aside class="price-side"><h2>Price Details</h2><div class="summary-row"><span>Order Amount</span><strong id="sideAmount">₹0</strong></div><div class="summary-row"><span>Platform Fee</span><strong>₹0</strong></div><div class="summary-row"><span>Demo Discount</span><strong>₹0</strong></div><hr><div class="summary-row total"><span>Total Amount</span><strong id="totalAmount">₹0</strong></div><div class="notice" style="margin-top:18px"><b>Gateway route</b><br>Merchant → A₹Pay → Selected Payment Method → Customer Verification → Bank response</div></aside>
+</div></div></main>
+<footer class="footer" data-footer></footer>
+<script>
+window.APP_ROOT='../';
+</script>
+<script src="../assets/js/storage.js"></script><script src="../assets/js/api.js"></script><script src="../assets/js/auth.js"></script><script src="../assets/js/app.js"></script><script src="../assets/js/gateway.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  if(!Auth.requireCustomer()) return;
+  const c=checkout();
+  if(!c){
+    location.href='../cart.html';
+    return;
+  }
+const amount=money(c.amount);
+['amount','centerAmount','sideAmount','totalAmount'].forEach(id=>{
+  const el=qs('#'+id);
+  if(el)el.textContent=amount}
+);
+let method='QR Scan';
+let upiApp='PhonePe';
+const rows=qsa('.method-row');
+const options=qsa('.payment-option');
+function setMethod(next){
+  method=next;
+  rows.forEach(row=>row.classList.toggle('selected',row.dataset.method===method));
+  options.forEach(option=>option.classList.toggle('active',option.dataset.option===method));
+  qs('#centerTitle').textContent=method;
+  Store.set('apay_payment_method',{
+    method,detail:'Selected'}
+  );
+  Store.set('apay_method',method);
+  Store.set('apay_method_detail','Selected');
+}
+rows.forEach(row=>row.addEventListener('click',()=>setMethod(row.dataset.method)));
+qs('#changeMethod')?.addEventListener('click',()=>rows[0]?.scrollIntoView({
+  behavior:'smooth',block:'center'}
+));
+qsa('[data-app]').forEach(button=>button.addEventListener('click',()=>{
+  upiApp=button.dataset.app;
+  qsa('[data-app]').forEach(x=>x.classList.toggle('active',x===button));
+}
+));
+qs('#scanBtn')?.addEventListener('click',()=>{
+  qs('#scanStatus').textContent='Demo QR detected. No real camera or bank network is connected.';
+}
+);
+qs('#continue')?.addEventListener('click',()=>{
+  if(method==='UPI ID'){
+    const value=qs('#upiId').value.trim();
+    if(!value || !/^[^\s@]+@[^\s@]+$/.test(value)){
+      toast('Enter a valid demo UPI ID, e.g. student@upi');
+      return;
+    }
+  Store.set('apay_upi_id',value);
+  Store.set('apay_upi_app',upiApp);
+  Store.set('apay_method_detail','UPI ID · '+value);
+}
+if(method==='Card Pay'){
+  const name=qs('#cardName').value.trim();
+  const number=qs('#cardNumber').value.replace(/\s/g,'');
+  const expiry=qs('#expiry').value.trim();
+  const cvv=qs('#cvv').value.trim();
+  if(!name || number.length<12 || expiry.length<4 || cvv.length<3){
+    toast('Fill all demo card details');
+    return;
+  }
+Store.set('apay_card_demo',{
+  name,number,expiry,cvv}
+);
+Store.set('apay_method_detail','Demo card details');
+}
+if(method==='EMI') Store.set('apay_method_detail','EMI · '+qs('#emiPlan').value);
+if(method==='COD') Store.set('apay_method_detail','Cash on Delivery');
+if(method==='QR Scan') Store.set('apay_method_detail','Demo QR Scan');
+Store.set('apay_payment_method',{
+  method,detail:Store.get('apay_method_detail','Selected')}
+);
+Store.set('apay_method',method);
+Store.set('apay_otp_ok',false);
+location.href='otp.html';
+}
+);
+setMethod('QR Scan');
+}
+);
+</script>
+</body>
+</html>

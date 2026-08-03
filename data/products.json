@@ -1,0 +1,296 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Headphones",
+    "category": "Electronics",
+    "price": 2499,
+    "description": "Immersive wireless sound with long battery life.",
+    "emoji": "🎧",
+    "rating": 4.6,
+    "discount": 20
+  },
+  {
+    "id": 2,
+    "name": "Smart Watch Pro",
+    "category": "Mobiles",
+    "price": 3999,
+    "description": "Fitness tracking, notifications and bright touch display.",
+    "emoji": "⌚",
+    "rating": 4.7,
+    "discount": 15
+  },
+  {
+    "id": 3,
+    "name": "Mechanical Keyboard",
+    "category": "Electronics",
+    "price": 3299,
+    "description": "Tactile mechanical keys for work, study and gaming.",
+    "emoji": "⌨️",
+    "rating": 4.5
+  },
+  {
+    "id": 4,
+    "name": "Portable SSD 1TB",
+    "category": "Electronics",
+    "price": 6499,
+    "description": "Fast portable storage for work, photos and backups.",
+    "emoji": "💾",
+    "rating": 4.8
+  },
+  {
+    "id": 5,
+    "name": "USB-C Multiport Hub",
+    "category": "Electronics",
+    "price": 1799,
+    "description": "HDMI, USB and card-reader connectivity in one compact hub.",
+    "emoji": "🔌",
+    "rating": 4.4
+  },
+  {
+    "id": 6,
+    "name": "Laptop Stand",
+    "category": "Electronics",
+    "price": 1299,
+    "description": "Adjustable stand for a cleaner and more ergonomic desk.",
+    "emoji": "💻",
+    "rating": 4.5
+  },
+  {
+    "id": 7,
+    "name": "Bluetooth Speaker",
+    "category": "Electronics",
+    "price": 2199,
+    "description": "Portable speaker with rich sound for everyday listening.",
+    "emoji": "🔊",
+    "rating": 4.6,
+    "discount": 18
+  },
+  {
+    "id": 8,
+    "name": "4K Smart TV",
+    "category": "Electronics",
+    "price": 32999,
+    "description": "Crisp 4K entertainment display for your living room.",
+    "emoji": "📺",
+    "rating": 4.7
+  },
+  {
+    "id": 9,
+    "name": "Wireless Mouse",
+    "category": "Electronics",
+    "price": 899,
+    "description": "Comfortable wireless mouse for office and study use.",
+    "emoji": "🖱️",
+    "rating": 4.3
+  },
+  {
+    "id": 10,
+    "name": "Smartphone Pro 5G",
+    "category": "Mobiles",
+    "price": 24999,
+    "description": "Demo 5G smartphone with a bright display and powerful processor.",
+    "emoji": "📱",
+    "rating": 4.7,
+    "discount": 10
+  },
+  {
+    "id": 11,
+    "name": "Budget Smartphone",
+    "category": "Mobiles",
+    "price": 11999,
+    "description": "Affordable smartphone for everyday calls, apps and media.",
+    "emoji": "📱",
+    "rating": 4.4
+  },
+  {
+    "id": 12,
+    "name": "Tablet 10-inch",
+    "category": "Mobiles",
+    "price": 15999,
+    "description": "Large-screen tablet for learning, browsing and entertainment.",
+    "emoji": "📱",
+    "rating": 4.5
+  },
+  {
+    "id": 13,
+    "name": "USB-C Fast Charger",
+    "category": "Mobiles",
+    "price": 999,
+    "description": "Compact fast charger for compatible mobile devices.",
+    "emoji": "🔋",
+    "rating": 4.5
+  },
+  {
+    "id": 14,
+    "name": "Classic Denim Jacket",
+    "category": "Fashion",
+    "price": 1899,
+    "description": "Everyday denim jacket with a comfortable modern fit.",
+    "emoji": "🧥",
+    "rating": 4.4
+  },
+  {
+    "id": 15,
+    "name": "Running Sneakers",
+    "category": "Fashion",
+    "price": 2299,
+    "description": "Lightweight sneakers designed for everyday comfort.",
+    "emoji": "👟",
+    "rating": 4.6,
+    "discount": 25
+  },
+  {
+    "id": 16,
+    "name": "Casual T-Shirt",
+    "category": "Fashion",
+    "price": 699,
+    "description": "Soft cotton casual T-shirt for daily wear.",
+    "emoji": "👕",
+    "rating": 4.3
+  },
+  {
+    "id": 17,
+    "name": "Travel Backpack",
+    "category": "Fashion",
+    "price": 1499,
+    "description": "Practical backpack for college, work and short trips.",
+    "emoji": "🎒",
+    "rating": 4.5
+  },
+  {
+    "id": 18,
+    "name": "Classic Wrist Watch",
+    "category": "Fashion",
+    "price": 2799,
+    "description": "Minimal everyday watch with a clean dial design.",
+    "emoji": "⌚",
+    "rating": 4.6
+  },
+  {
+    "id": 19,
+    "name": "Beauty Care Kit",
+    "category": "Beauty",
+    "price": 1299,
+    "description": "Demo personal-care kit for the beauty category.",
+    "emoji": "💄",
+    "rating": 4.5
+  },
+  {
+    "id": 20,
+    "name": "Skincare Essentials",
+    "category": "Beauty",
+    "price": 899,
+    "description": "Demo skincare collection for everyday care.",
+    "emoji": "🧴",
+    "rating": 4.4
+  },
+  {
+    "id": 21,
+    "name": "Perfume Gift Set",
+    "category": "Beauty",
+    "price": 1799,
+    "description": "Demo fragrance set presented as a gift-ready collection.",
+    "emoji": "🌸",
+    "rating": 4.6
+  },
+  {
+    "id": 22,
+    "name": "Hair Care Combo",
+    "category": "Beauty",
+    "price": 1099,
+    "description": "Demo hair-care combination for the beauty section.",
+    "emoji": "🪮",
+    "rating": 4.3
+  },
+  {
+    "id": 23,
+    "name": "Table Lamp",
+    "category": "Home",
+    "price": 899,
+    "description": "Compact study lamp for a clean and comfortable workspace.",
+    "emoji": "💡",
+    "rating": 4.3
+  },
+  {
+    "id": 24,
+    "name": "Coffee Maker",
+    "category": "Home",
+    "price": 3499,
+    "description": "Simple home coffee maker for the kitchen collection.",
+    "emoji": "☕",
+    "rating": 4.4,
+    "discount": 12
+  },
+  {
+    "id": 25,
+    "name": "Air Fryer",
+    "category": "Home",
+    "price": 4999,
+    "description": "Demo kitchen appliance for quick everyday cooking.",
+    "emoji": "🍳",
+    "rating": 4.6
+  },
+  {
+    "id": 26,
+    "name": "Storage Organizer",
+    "category": "Home",
+    "price": 799,
+    "description": "Useful organizer for a cleaner home and study space.",
+    "emoji": "🗄️",
+    "rating": 4.2
+  },
+  {
+    "id": 27,
+    "name": "Desk Plant Pot",
+    "category": "Home",
+    "price": 499,
+    "description": "Small decorative planter for your desk or shelf.",
+    "emoji": "🪴",
+    "rating": 4.5
+  },
+  {
+    "id": 28,
+    "name": "Programming Fundamentals",
+    "category": "Books",
+    "price": 699,
+    "description": "Demo technical book for students and beginners.",
+    "emoji": "📘",
+    "rating": 4.8
+  },
+  {
+    "id": 29,
+    "name": "Novel Collection",
+    "category": "Books",
+    "price": 999,
+    "description": "Demo fiction collection for the books category.",
+    "emoji": "📚",
+    "rating": 4.6
+  },
+  {
+    "id": 30,
+    "name": "Web Development Guide",
+    "category": "Books",
+    "price": 799,
+    "description": "Demo web-development learning guide for students.",
+    "emoji": "📕",
+    "rating": 4.7
+  },
+  {
+    "id": 31,
+    "name": "Database Basics",
+    "category": "Books",
+    "price": 649,
+    "description": "Demo database fundamentals book for beginners.",
+    "emoji": "📗",
+    "rating": 4.5
+  },
+  {
+    "id": 32,
+    "name": "Computer Networks",
+    "category": "Books",
+    "price": 899,
+    "description": "Demo networking reference book for academic learning.",
+    "emoji": "📙",
+    "rating": 4.6
+  }
+]

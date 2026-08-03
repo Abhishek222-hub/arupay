@@ -1,0 +1,35 @@
+<svg viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="navyGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F2A52"/>
+      <stop offset="100%" stop-color="#081A33"/>
+    </linearGradient>
+    <linearGradient id="goldGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0D875"/>
+      <stop offset="100%" stop-color="#C9A227"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon mark -->
+  <rect x="20" y="20" width="140" height="140" rx="34" fill="url(#navyGrad4)"/>
+  <rect x="20" y="20" width="140" height="140" rx="34" fill="none" stroke="#2A4470" stroke-width="1.5"/>
+  <text x="90" y="108" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="700" fill="url(#goldGrad4)" letter-spacing="-2">A₹</text>
+  <path d="M46 148 Q90 168 134 148" stroke="url(#goldGrad4)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="134" cy="148" r="5" fill="#F0D875"/>
+  <circle cx="46" cy="148" r="5" fill="#F0D875"/>
+
+  <!-- Console grid badge -->
+  <circle cx="152" cy="32" r="17" fill="#5B6B7C" stroke="#081A33" stroke-width="2.5"/>
+  <rect x="143" y="23" width="7" height="7" rx="1.5" fill="#F2F5F8"/>
+  <rect x="154" y="23" width="7" height="7" rx="1.5" fill="#F2F5F8"/>
+  <rect x="143" y="34" width="7" height="7" rx="1.5" fill="#F2F5F8"/>
+  <rect x="154" y="34" width="7" height="7" rx="1.5" fill="#F2F5F8"/>
+
+  <!-- Wordmark -->
+  <text x="196" y="90" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="-1">
+    <tspan fill="#C9A227">A₹</tspan><tspan fill="#0B1F3A">Pay</tspan>
+  </text>
+  <text x="198" y="128" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#5B6B7C" letter-spacing="0.5">Admin Console</text>
+  <rect x="198" y="140" width="64" height="4" rx="2" fill="#5B6B7C"/>
+  <text x="198" y="160" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" letter-spacing="3.5" fill="#5C6B82">CONTROL DASHBOARD</text>
+</svg>

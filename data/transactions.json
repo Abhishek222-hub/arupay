@@ -1,0 +1,29 @@
+[
+  {
+    "id": "TXN1001",
+    "orderId": "ORD1001",
+    "amount": 2499,
+    "status": "SUCCESS",
+    "method": "UPI",
+    "customer": "Demo Customer",
+    "date": "2026-07-28T10:20:00+05:30"
+  },
+  {
+    "id": "TXN1002",
+    "orderId": "ORD1002",
+    "amount": 3999,
+    "status": "SUCCESS",
+    "method": "Card",
+    "customer": "Demo Customer",
+    "date": "2026-07-29T15:40:00+05:30"
+  },
+  {
+    "id": "TXN1003",
+    "orderId": "ORD1003",
+    "amount": 1799,
+    "status": "FAILED",
+    "method": "UPI",
+    "customer": "Demo Customer",
+    "date": "2026-07-30T09:15:00+05:30"
+  }
+]

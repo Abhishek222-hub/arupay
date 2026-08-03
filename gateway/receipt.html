@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Payment Receipt · A₹Pay</title>
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/navbar.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+
+    <style>
+        .receipt-page {
+            max-width: 820px;
+            margin: 28px auto
+        }
+
+        .receipt-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: flex-start
+        }
+
+        .receipt-status {
+            text-align: center;
+            padding: 18px;
+            border-radius: 10px;
+            background: #effaf2;
+            border: 1px solid #c9ead1;
+            margin: 20px 0
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee
+        }
+
+        .receipt-items {
+            margin-top: 18px
+        }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee
+        }
+
+        .receipt-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px
+        }
+
+        .receipt-actions .btn {
+            flex: 1
+        }
+
+        @media(max-width:600px) {
+            .receipt-head,
+            .receipt-row {
+                flex-direction: column;
+                gap: 5px
+            }
+
+            .receipt-actions {
+                flex-direction: column
+            }
+
+            .receipt-actions .btn {
+                width: 100%
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="page">
+        <div class="container">
+            <div class="card receipt-page">
+
+                <div class="receipt-head">
+                    <div>
+                        <div class="eyebrow">A₹Pay Demo Store</div>
+                        <h1>Payment Receipt</h1>
+                        <p class="muted">Detailed receipt for your simulated order.</p>
+                    </div>
+
+                    <button class="btn btn-outline" onclick="window.print()">🖨 Print</button>
+                </div>
+
+                <div class="receipt-status">
+                    <strong>✓ Payment Successful</strong>
+                    <br>
+                    <span class="muted">
+                        This receipt is part of the academic payment-gateway simulation.
+                    </span>
+                </div>
+
+                <div id="receipt"></div>
+
+                <div id="items"></div>
+
+                <div class="receipt-actions">
+                    <a class="btn btn-primary" href="../index.html">🛍 Go to Shopping</a>
+                    <a class="btn btn-secondary" href="../account/orders.html">📦 Order Status</a>
+                    <a class="btn btn-outline" href="../products.html">Browse Products</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" data-footer></footer>
+
+    <script>window.APP_ROOT = '../';</script>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!Auth.requireCustomer()) return;
+
+            const params = new URLSearchParams(location.search);
+            const wanted = params.get('id');
+
+            const all = Store.get('apay_transactions', []);
+
+            const t = wanted
+                ? (all.find(x => x.id === wanted) || {})
+                : Store.get('apay_last_txn', {});
+
+            if (!t.id) {
+                qs('#receipt').innerHTML = `
+                    <div class="empty">
+                        <h2>No receipt found</h2>
+                        <a class="btn btn-primary" href="../products.html">
+                            Start Shopping
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            qs('#receipt').innerHTML = `
+                <div class="receipt-row">
+                    <span>Transaction ID</span>
+                    <strong>${t.id}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Order ID</span>
+                    <strong>${t.orderId || '—'}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Customer / User</span>
+                    <span>${t.customer || '—'} · ${t.userId || '—'}</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Email</span>
+                    <span>${t.email || '—'}</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Payment Method</span>
+                    <span>${t.method || '—'}${t.detail ? ' · ' + t.detail : ''}</span>
+                </div>
+
+                ${t.upiId ? `
+                    <div class="receipt-row">
+                        <span>UPI ID</span>
+                        <span>${t.upiId}</span>
+                    </div>
+                ` : ''}
+
+                <div class="receipt-row">
+                    <span>Delivery Address</span>
+                    <span>${t.address || 'Demo address'}</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Amount</span>
+                    <strong>${money(t.amount || 0)}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Date & Time</span>
+                    <span>${t.dateLabel || '—'}</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Status</span>
+                    <span class="badge badge-success">${t.status || 'SUCCESS'}</span>
+                </div>
+            `;
+
+            const items = Array.isArray(t.items) ? t.items : [];
+
+            qs('#items').innerHTML = `
+                <h2 style="margin-top:24px">Order Details</h2>
+
+                ${items.length
+                    ? `
+                        <div class="receipt-items">
+                            ${items.map(i => `
+                                <div class="receipt-item">
+                                    <span>
+                                        ${i.emoji || '📦'} ${i.name} × ${i.qty || 1}
+                                    </span>
+
+                                    <strong>
+                                        ${money(
+                                            (Number(i.price) || 0) *
+                                            (Number(i.qty) || 1)
+                                        )}
+                                    </strong>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `
+                    : `
+                        <p class="muted">
+                            Order item details are not available for this older transaction.
+                        </p>
+                    `
+                }
+            `;
+        });
+    </script>
+
+</body>
+
+</html>

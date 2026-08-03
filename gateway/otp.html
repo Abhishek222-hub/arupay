@@ -1,0 +1,153 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Verification · A₹Pay</title>
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/navbar.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/gateway.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+</head>
+
+<body>
+<main class="gateway-page">
+        <div class="container">
+
+            <div class="gateway-top">
+
+                <div class="gateway-title">
+                    <h1>Complete Payment</h1>
+                    <span class="secure-badge">🔒 Verification</span>
+                </div>
+
+                <div class="gateway-steps">
+
+                    <div class="gateway-step done">
+                        <div class="circle">✓</div>
+                        Payment Request
+                    </div>
+
+                    <div class="gateway-step done">
+                        <div class="circle">✓</div>
+                        Payment Method
+                    </div>
+
+                    <div class="gateway-step active">
+                        <div class="circle">3</div>
+                        Verification
+                    </div>
+
+                    <div class="gateway-step">
+                        <div class="circle">4</div>
+                        Processing
+                    </div>
+
+                    <div class="gateway-step">
+                        <div class="circle">5</div>
+                        Result
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="gateway-layout">
+
+                <section class="gateway-card">
+
+                    <h2>Step 4 — Customer Verification</h2>
+
+                    <p class="muted">
+                        In a real transaction, the payment provider/bank may ask for authentication. This demo uses a simulated OTP.
+                    </p>
+
+                    <div class="notice">
+                        <b>Demo OTP: 123456</b>
+                        <br>
+                        Use this code to simulate successful verification.
+                    </div>
+
+                    <div class="form-group" style="margin-top:18px">
+
+                        <label>Enter OTP</label>
+
+                        <input
+                            id="otp"
+                            maxlength="6"
+                            inputmode="numeric"
+                            placeholder="6-digit OTP"
+                        >
+
+                    </div>
+
+                    <button class="btn btn-primary btn-block" id="verify">
+                        Verify & Continue
+                    </button>
+
+                    <div class="explain-box">
+
+                        <strong>Gateway concept:</strong>
+
+                        <p>
+                            The gateway passes the customer through authentication/verification. A₹Pay does not send a real OTP or contact a real bank in this project.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <aside class="gateway-card">
+
+                    <h3>Verification</h3>
+
+                    <p>
+                        Payment method: <b id="method"></b>
+                    </p>
+
+                    <p>
+                        OTP status: Waiting
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer" data-footer></footer>
+
+    <script>
+        window.APP_ROOT = "../";
+    </script>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/app.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            qs("#method").textContent = Store.get("apay_method", "UPI");
+
+            qs("#verify").onclick = () => {
+                const v = qs("#otp").value.trim();
+
+                if (!/^\d{6}$/.test(v)) {
+                    toast("Enter a 6-digit OTP");
+                    return;
+                }
+
+                Store.set("apay_otp_ok", v === "123456");
+                location.href = "processing.html";
+            };
+        });
+    </script>
+
+</body>
+
+</html>

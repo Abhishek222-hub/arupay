@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Payment Failed · A₹Pay</title>
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/navbar.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/gateway.css">
+</head>
+
+<body>
+    <main class="page">
+        <div class="container">
+
+            <div class="card" style="max-width:720px;margin:35px auto;text-align:center">
+
+                <div style="font-size:65px">❌</div>
+
+                <h1>Payment Failed</h1>
+
+                <p class="muted">
+                    The simulated verification failed. No real money was charged.
+                </p>
+
+                <div class="receipt" id="summary"></div>
+
+                <div class="actions" style="justify-content:center;margin-top:20px">
+
+                    <a class="btn btn-primary" href="otp.html">
+                        Try Again
+                    </a>
+
+                    <a class="btn btn-outline" href="../cart.html">
+                        Back to Cart
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer" data-footer></footer>
+
+    <script>
+        window.APP_ROOT = '../';
+    </script>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const t = Store.get('apay_last_txn', {});
+
+            qs('#summary').innerHTML = `
+                <div class="receipt-row">
+                    <span>Transaction ID</span>
+                    <strong>${t.id || '—'}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Order ID</span>
+                    <strong>${t.orderId || '—'}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Customer</span>
+                    <span>${t.customer || '—'}</span>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Amount</span>
+                    <strong>${money(t.amount || 0)}</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Status</span>
+                    <span class="badge badge-danger">FAILED</span>
+                </div>
+            `;
+        });
+    </script>
+
+</body>
+
+</html>

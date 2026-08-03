@@ -1,0 +1,1699 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>A₹Pay — Demo Store & Payment Gateway Simulation</title>
+
+
+    <!-- Main CSS files -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+
+
+    <!-- Home page styling -->
+    <style>
+
+        .home {
+            padding: 18px 0 40px;
+        }
+
+        .hero {
+            background: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            display: none;
+            min-height: 280px;
+            padding: 35px 7%;
+            align-items: center;
+            justify-content: space-between;
+
+            background: linear-gradient(
+                110deg,
+                #5137d8,
+                #8069f8
+            );
+
+            color: #fff;
+        }
+
+        .hero-slide.active {
+            display: flex;
+        }
+
+        .hero h1 {
+            max-width: 650px;
+            font-size: 42px;
+        }
+
+        .hero-art {
+            font-size: 120px;
+            margin-right: 8%;
+        }
+
+        .dots {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+
+            display: flex;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffffff66;
+        }
+
+        .dot.active {
+            background: #fff;
+        }
+
+
+        /* Common section box */
+
+        .section-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            margin-top: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+
+        .section-head {
+            padding: 16px 18px;
+
+            border-bottom: 1px solid var(--border);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+
+        .home-products {
+            padding: 16px;
+        }
+
+
+        /* Product grid */
+
+        .home .grid.four {
+            grid-template-columns: repeat(
+                4,
+                minmax(0, 1fr)
+            );
+
+            gap: 16px;
+        }
+
+        .home .product-card {
+            min-width: 0;
+        }
+
+
+        /* Category section */
+
+        .category-row {
+            display: grid;
+
+            grid-template-columns:
+                repeat(6, 1fr);
+
+            gap: 12px;
+
+            padding: 15px;
+        }
+
+
+        .cat {
+            padding: 18px 12px;
+
+            text-align: center;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            background: #fff;
+
+            font-weight: 700;
+
+            transition: 0.18s;
+        }
+
+
+        .cat:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            color: var(--primary);
+        }
+
+
+        .cat-icon {
+            font-size: 35px;
+            display: block;
+        }
+
+
+        /* Flash sale */
+
+        .sale-bar {
+            padding: 16px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .countdown {
+            font-weight: 900;
+            color: #d93025;
+        }
+
+
+        /* Tablet */
+
+        @media(max-width: 1000px) {
+
+            .home .grid.four {
+                grid-template-columns:
+                    repeat(3, minmax(0, 1fr));
+            }
+
+        }
+
+
+        /* Mobile */
+
+        @media(max-width: 700px) {
+
+            .home .grid.four {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+
+        /* Small mobile */
+
+        @media(max-width: 480px) {
+
+            .home .grid.four {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media(max-width: 750px) {
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero-art {
+                font-size: 70px;
+                margin-right: 2%;
+            }
+
+            .category-row {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- =====================================================
+     HEADER
+====================================================== -->
+
+<header class="navbar" data-navbar>
+
+    <div class="container nav-inner">
+
+
+        <!-- A₹Pay Logo -->
+
+        <a class="brand" href="index.html">
+
+            <span class="brand-mark">₹</span>
+            A₹Bazaar
+
+        </a>
+
+
+        <!-- Search Box -->
+
+        <form class="search-box" id="globalSearch">
+
+            <input
+                id="globalSearchInput"
+                placeholder="Search for products, brands and more..."
+            >
+
+            <button type="submit">
+                🔍
+            </button>
+
+        </form>
+
+
+        <!-- Right side menu -->
+
+        <div class="nav-actions">
+
+
+            <!-- Login menu -->
+
+            <!-- Account / Profile Menu -->
+<div class="nav-dropdown">
+
+    <button
+        class="nav-btn white"
+        id="accountBtn"
+        type="button"
+        aria-haspopup="true"
+        aria-expanded="false"
+    >
+        Login ▾
+    </button>
+
+    <div class="dropdown-menu" id="accountMenu">
+
+        <!-- Login / Registration -->
+        <a href="login.html">
+            🔐 Login
+        </a>
+
+        <a href="register.html">
+            📝 New Customer? Sign Up
+        </a>
+
+        <hr>
+
+        <!-- Customer Options -->
+        <a href="account/profile.html">
+            👤 My Profile
+        </a>
+
+        <a href="account/orders.html">
+            📦 My Orders
+        </a>
+
+        <a href="account/coupons.html">
+            🎟️ My Coupons
+        </a>
+
+        <a href="account/wishlist.html">
+            ❤️ My Wishlist
+        </a>
+
+        <hr>
+
+        <!-- Logout -->
+        <a href="#" id="logoutBtn">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+
+            <!-- More menu -->
+
+            <div class="nav-dropdown">
+
+                <button
+                    class="nav-btn"
+                    id="moreBtn"
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                >
+
+                    More ▾
+
+                </button>
+
+
+                <div
+                    class="dropdown-menu"
+                    id="moreMenu"
+                >
+
+                    <a href="gateway/workflow.html">
+                        Payment Gateway Demo
+                    </a>
+
+                    <a href="gateway/payment-request.html">
+                        Payment Request
+                    </a>
+
+                    <a href="gateway/payment-method.html">
+                        Payment Methods
+                    </a>
+
+                    <a href="merchant/dashboard.html">
+                        Merchant Dashboard
+                    </a>
+
+                    <a href="merchant/transactions.html">
+                        Transactions
+                    </a>
+
+                    <a href="merchant/analytics.html">
+                        Analytics
+                    </a>
+
+                    <a href="merchant/settlement.html">
+                        Settlement
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Cart -->
+
+            <a
+                class="nav-btn"
+                href="cart.html"
+            >
+
+                🛒 Cart
+
+                <span data-cart-count>
+                    0
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main category navigation -->
+
+    <nav class="nav-main-links">
+
+        <div class="container">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html?category=Fashion">
+                Fashion
+            </a>
+
+            <a href="products.html?category=Mobiles">
+                Mobiles
+            </a>
+
+            <a href="products.html?category=Electronics">
+                Electronics
+            </a>
+
+            <a href="products.html?category=Beauty">
+                Beauty
+            </a>
+
+            <a href="products.html?category=Home">
+                Home &amp; Kitchen
+            </a>
+
+            <a href="products.html?category=Books">
+                Books
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN HOME PAGE
+====================================================== -->
+
+<main class="home">
+
+    <div class="container">
+
+
+        <!-- =================================================
+             HERO BANNER
+        ================================================== -->
+
+        <section class="hero">
+
+
+            <!-- Slide 1 -->
+
+            <div class="hero-slide active">
+
+                <div>
+
+                    <div class="eyebrow">
+                        A₹Pay Demo Store
+                    </div>
+
+                    <h1>
+                        Shop first. Then understand exactly what happens after Pay.
+                    </h1>
+
+                    <p>
+                        Flipkart-style ecommerce experience connected
+                        to a complete simulated payment gateway.
+                    </p>
+
+                    <a
+                        class="btn btn-primary"
+                        href="products.html"
+                    >
+                        Shop Now
+                    </a>
+
+                </div>
+
+
+                <div class="hero-art">
+                    🛍️
+                </div>
+
+            </div>
+
+
+
+            <!-- Slide 2 -->
+
+            <div class="hero-slide">
+
+                <div>
+
+                    <div class="eyebrow">
+                        Flash Sale
+                    </div>
+
+                    <h1>
+                        Dummy products, real-looking shopping experience.
+                    </h1>
+
+                    <p>
+                        Search products, browse categories,
+                        add to cart and checkout.
+                    </p>
+
+                    <a
+                        class="btn btn-primary"
+                        href="products.html"
+                    >
+                        Explore Deals
+                    </a>
+
+                </div>
+
+
+                <div class="hero-art">
+                    ⚡
+                </div>
+
+            </div>
+
+
+
+            <!-- Slide 3 -->
+
+            <div class="hero-slide">
+
+                <div>
+
+                    <div class="eyebrow">
+                        A₹Pay Gateway
+                    </div>
+
+                    <h1>
+                        Payment Request → Method → OTP
+                        → Processing → Receipt
+                    </h1>
+
+                    <p>
+                        See the complete payment lifecycle
+                        in one easy-to-explain simulation.
+                    </p>
+
+                    <a
+                        class="btn btn-primary"
+                        href="gateway/workflow.html"
+                    >
+                        See Payment Flow
+                    </a>
+
+                </div>
+
+
+                <div class="hero-art">
+                    💳
+                </div>
+
+            </div>
+
+
+
+            <!-- Slider dots -->
+
+            <div class="dots">
+
+                <span class="dot active"></span>
+
+                <span class="dot"></span>
+
+                <span class="dot"></span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SHOP BY CATEGORY
+        ================================================== -->
+
+        <div class="section-box">
+
+            <div class="section-head">
+
+                <h2>
+                    Shop by Category
+                </h2>
+
+                <a
+                    class="btn btn-secondary"
+                    href="products.html"
+                >
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="category-row">
+
+
+                <a
+                    class="cat"
+                    href="products.html?category=Fashion"
+                >
+
+                    <span class="cat-icon">
+                        👕
+                    </span>
+
+                    Fashion
+
+                </a>
+
+
+                <a
+                    class="cat"
+                    href="products.html?category=Mobiles"
+                >
+
+                    <span class="cat-icon">
+                        📱
+                    </span>
+
+                    Mobiles
+
+                </a>
+
+
+                <a
+                    class="cat"
+                    href="products.html?category=Electronics"
+                >
+
+                    <span class="cat-icon">
+                        💻
+                    </span>
+
+                    Electronics
+
+                </a>
+
+
+                <a
+                    class="cat"
+                    href="products.html?category=Beauty"
+                >
+
+                    <span class="cat-icon">
+                        💄
+                    </span>
+
+                    Beauty
+
+                </a>
+
+
+                <a
+                    class="cat"
+                    href="products.html?category=Home"
+                >
+
+                    <span class="cat-icon">
+                        🏠
+                    </span>
+
+                    Home
+
+                </a>
+
+
+                <a
+                    class="cat"
+                    href="products.html?category=Books"
+                >
+
+                    <span class="cat-icon">
+                        📚
+                    </span>
+
+                    Books
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             EXPLORE A₹PAY
+        ================================================== -->
+
+        <div
+            class="section-box"
+            id="noteFeatures"
+        >
+
+            <div class="section-head">
+
+                <h2>
+                    Explore A₹Pay
+                </h2>
+
+                <span class="muted small">
+                    Features from the project design
+                </span>
+
+            </div>
+
+
+            <div class="category-row">
+
+
+                <a class="cat" href="products.html">
+
+                    <span class="cat-icon">
+                        🛍️
+                    </span>
+
+                    All Products
+
+                </a>
+
+
+                <a
+                    class="cat"
+                    href="products.html?sort=flash"
+                >
+
+                    <span class="cat-icon">
+                        ⚡
+                    </span>
+
+                    Flash Sale
+
+                </a>
+
+
+                <a
+                    class="cat"
+                    href="products.html?sort=today"
+                >
+
+                    <span class="cat-icon">
+                        🔥
+                    </span>
+
+                    Today's Deal
+
+                </a>
+
+
+                <a
+                    class="cat"
+                    href="products.html?sort=trending"
+                >
+
+                    <span class="cat-icon">
+                        📈
+                    </span>
+
+                    Trending
+
+                </a>
+
+
+                <a
+                    class="cat"
+                    href="products.html?sort=rated"
+                >
+
+                    <span class="cat-icon">
+                        ⭐
+                    </span>
+
+                    Top Rated
+
+                </a>
+
+
+                <a
+                    class="cat"
+                    href="products.html?sort=new"
+                >
+
+                    <span class="cat-icon">
+                        ✨
+                    </span>
+
+                    New Arrival
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             PRODUCT SECTIONS
+        ================================================== -->
+
+
+        <!-- Featured Products -->
+
+        <div class="section-box">
+
+            <div class="section-head">
+
+                <h2>
+                    Featured Products — Basic Product Showcase
+                </h2>
+
+                <a
+                    href="products.html"
+                    class="btn btn-secondary"
+                >
+                    View All
+                </a>
+
+            </div>
+
+            <div
+                id="featured"
+                class="grid four home-products"
+            ></div>
+
+        </div>
+
+
+
+        <!-- Flash Sale -->
+
+        <div class="section-box">
+
+            <div class="sale-bar">
+
+                <div>
+
+                    <h2>
+                        ⚡ Flash Sale
+                    </h2>
+
+                    <p class="muted">
+                        Demo countdown — no real offer is involved.
+                    </p>
+
+                </div>
+
+
+                <strong
+                    id="countdown"
+                    class="countdown"
+                >
+                    02:15:42
+                </strong>
+
+
+                <a
+                    class="btn btn-primary"
+                    href="products.html"
+                >
+                    View Deals
+                </a>
+
+            </div>
+
+
+            <div
+                id="flash"
+                class="grid four home-products"
+            ></div>
+
+        </div>
+
+
+
+        <!-- Today's Deals -->
+
+        <div class="section-box">
+
+            <div class="section-head">
+
+                <h2>
+                    🔥 Today's Deals
+                </h2>
+
+                <a
+                    href="products.html"
+                    class="btn btn-secondary"
+                >
+                    View All
+                </a>
+
+            </div>
+
+
+            <div
+                id="today"
+                class="grid four home-products"
+            ></div>
+
+        </div>
+
+
+
+        <!-- Trending -->
+
+        <div class="section-box">
+
+            <div class="section-head">
+
+                <h2>
+                    📈 Trending Products
+                </h2>
+
+                <a
+                    href="products.html"
+                    class="btn btn-secondary"
+                >
+                    View All
+                </a>
+
+            </div>
+
+
+            <div
+                id="trending"
+                class="grid four home-products"
+            ></div>
+
+        </div>
+
+
+
+        <!-- Top Rated -->
+
+        <div class="section-box">
+
+            <div class="section-head">
+
+                <h2>
+                    ⭐ Top Rated Products
+                </h2>
+
+                <a
+                    href="products.html"
+                    class="btn btn-secondary"
+                >
+                    View All
+                </a>
+
+            </div>
+
+
+            <div
+                id="rated"
+                class="grid four home-products"
+            ></div>
+
+        </div>
+
+
+
+        <!-- New Arrivals -->
+
+        <div class="section-box">
+
+            <div class="section-head">
+
+                <h2>
+                    ✨ New Arrivals
+                </h2>
+
+                <a
+                    href="products.html"
+                    class="btn btn-secondary"
+                >
+                    View All
+                </a>
+
+            </div>
+
+
+            <div
+                id="new"
+                class="grid four home-products"
+            ></div>
+
+        </div>
+
+
+
+        <!-- Recommended -->
+
+        <div class="section-box">
+
+            <div class="section-head">
+
+                <h2>
+                    💡 Recommended For You
+                </h2>
+
+                <a
+                    href="products.html"
+                    class="btn btn-secondary"
+                >
+                    View All
+                </a>
+
+            </div>
+
+
+            <div
+                id="recommended"
+                class="grid four home-products"
+            ></div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             HOW THE DEMO WORKS
+        ================================================== -->
+
+        <div
+            class="section-box"
+            style="padding:20px"
+        >
+
+            <div
+                class="section-head"
+                style="padding:0 0 12px;border-bottom:1px solid var(--border)"
+            >
+
+                <h2>
+                    How this demo works
+                </h2>
+
+            </div>
+
+
+            <div
+                class="grid three"
+                style="margin-top:15px"
+            >
+
+
+                <!-- Customer -->
+
+                <div class="card">
+
+                    <h3>
+                        1. Customer
+                    </h3>
+
+                    <p class="muted">
+
+                        Login/Register →
+                        browse categories →
+                        search →
+                        select a product →
+                        cart →
+                        checkout.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Gateway -->
+
+                <div class="card">
+
+                    <h3>
+                        2. Payment Gateway
+                    </h3>
+
+                    <p class="muted">
+
+                        Payment request →
+                        choose method →
+                        OTP →
+                        processing →
+                        success/failed →
+                        receipt.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Merchant -->
+
+                <div class="card">
+
+                    <h3>
+                        3. Merchant
+                    </h3>
+
+                    <p class="muted">
+
+                        Merchant dashboard →
+                        transaction record →
+                        analytics →
+                        settlement demonstration.
+
+                    </p>
+
+                </div>
+
+            </div>  
+
+        </div>
+
+
+
+        <!-- Academic notice -->
+
+        <div
+            class="notice"
+            style="margin-top:16px"
+        >
+
+            <strong>
+                Academic Simulation:
+            </strong>
+
+            A₹Pay does not process real payments.
+
+            Products are dummy JSON data and
+            payment/OTP/settlement are simulated
+            in browser localStorage.
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer
+    class="footer"
+    data-footer
+>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <!-- A₹Pay information -->
+
+            <div class="footer-brand">
+
+                <div class="footer-logo">
+
+                    <span class="brand-mark">
+                        ₹
+                    </span>
+
+                    <strong>
+                        A₹Bazaar
+                    </strong>
+
+                </div>
+
+
+                <p>
+
+                    Educational ecommerce and
+                    payment-gateway simulation
+                    for understanding the complete
+                    online payment lifecycle.
+
+                </p>
+
+
+                <span class="footer-demo-badge">
+
+                    Academic Demo · No real payment
+
+                </span>
+
+            </div>
+
+
+
+            <!-- Shop links -->
+
+            <div>
+
+                <h3>
+                    Shop
+                </h3>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="products.html">
+                    All Products
+                </a>
+
+                <a href="products.html?category=Fashion">
+                    Fashion
+                </a>
+
+                <a href="products.html?category=Mobiles">
+                    Mobiles
+                </a>
+
+                <a href="products.html?category=Electronics">
+                    Electronics
+                </a>
+
+                <a href="cart.html">
+                    Cart
+                </a>
+
+            </div>
+
+
+
+            <!-- Customer links -->
+
+            <div>
+
+                <h3>
+                    Customer
+                </h3>
+
+                <a href="account/profile.html">
+                    Profile
+                </a>
+
+                <a href="account/orders.html">
+                    My Orders
+                </a>
+
+                <a href="account/cards.html">
+                    My Cards
+                </a>
+
+                <a href="account/wishlist.html">
+                    Wishlist
+                </a>
+
+                <a href="account/customer-care.html">
+                    Customer Care
+                </a>
+
+            </div>
+
+
+
+            <!-- Payment/Admin links -->
+
+            <div>
+
+                <h3>
+                    Payment & Admin
+                </h3>
+
+                <a href="gateway/workflow.html">
+                    Payment Flow
+                </a>
+
+                <a href="gateway/payment-method.html">
+                    Payment Methods
+                </a>
+
+                <a href="dashboard/login.html">
+                    A₹Pay Admin
+                </a>
+
+                <a href="dashboard/transactions.html">
+                    Transactions
+                </a>
+
+                <a href="dashboard/analytics.html">
+                    Analytics
+                </a>
+
+                <a href="dashboard/settlement.html">
+                    Settlement
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 A₹Pay · Final Year Semester Project
+            </span>
+
+            <span>
+                Simulation only · No real money is processed
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT FILES
+====================================================== -->
+
+<script>
+
+    window.APP_ROOT = "";
+
+</script>
+
+
+<script src="assets/js/storage.js"></script>
+
+<script src="assets/js/api.js"></script>
+
+<script src="assets/js/auth.js"></script>
+
+<script src="assets/js/app.js"></script>
+
+
+
+<!-- =====================================================
+     HOME PAGE JAVASCRIPT
+====================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function () {
+
+
+        try {
+
+            const products = await API.products();
+
+            console.log(
+                "Products loaded:",
+                products.length
+            );
+
+            /*
+             * The product data is loaded from
+             * the API/product JSON system.
+             *
+             * The common function below
+             * displays the products in each
+             * homepage section.
+             */
+
+            window.renderHomeProducts();
+
+
+        } catch (error) {
+
+            console.warn(
+                "Demo product data could not be loaded:",
+                error
+            );
+
+        }
+
+
+
+        /* ---------------------------------------------
+           Hero slider
+        --------------------------------------------- */
+
+        let currentSlide = 0;
+
+        const slides =
+            document.querySelectorAll(".hero-slide");
+
+        const dots =
+            document.querySelectorAll(".dot");
+
+
+        setInterval(function () {
+
+            slides[currentSlide]
+                .classList.remove("active");
+
+            dots[currentSlide]
+                .classList.remove("active");
+
+
+            currentSlide =
+                (currentSlide + 1) % slides.length;
+
+
+            slides[currentSlide]
+                .classList.add("active");
+
+            dots[currentSlide]
+                .classList.add("active");
+
+        }, 4500);
+
+
+
+        /* ---------------------------------------------
+           Flash sale countdown
+        --------------------------------------------- */
+
+        let seconds = 815;
+
+
+        setInterval(function () {
+
+            seconds =
+                Math.max(0, seconds - 1);
+
+
+            const hours =
+                String(
+                    Math.floor(seconds / 3600)
+                ).padStart(2, "0");
+
+
+            const minutes =
+                String(
+                    Math.floor(
+                        (seconds % 3600) / 60
+                    )
+                ).padStart(2, "0");
+
+
+            const remainingSeconds =
+                String(seconds % 60)
+                    .padStart(2, "0");
+
+
+            document.querySelector(
+                "#countdown"
+            ).textContent =
+                hours + ":" +
+                minutes + ":" +
+                remainingSeconds;
+
+        }, 1000);
+
+    }
+
+);
+
+
+
+/* =====================================================
+   DISPLAY PRODUCTS ON HOME PAGE
+====================================================== */
+
+window.renderHomeProducts = async function () {
+
+    try {
+
+        const products =
+            await API.products();
+
+
+        /*
+         * This function creates the
+         * product cards.
+         */
+
+        function renderProductCards(
+            productList,
+            numberOfProducts = 4
+        ) {
+
+            return productList
+                .slice(0, numberOfProducts)
+                .map(productCard)
+                .join("");
+
+        }
+
+
+
+        /*
+         * Different homepage sections
+         * use different product selections.
+         */
+
+        const sections = {
+
+            featured:
+                products.slice(0, 8),
+
+            flash:
+                products.filter(
+                    product => product.discount
+                ).length
+                    ? products.filter(
+                        product => product.discount
+                    )
+                    : products.slice().reverse(),
+
+            today:
+                products.filter(
+                    (product, index) =>
+                        index % 2 === 0
+                ),
+
+            trending:
+                products.slice(6, 14),
+
+            rated:
+                products
+                    .slice()
+                    .sort(
+                        (a, b) =>
+                            (b.rating || 0) -
+                            (a.rating || 0)
+                    ),
+
+            new:
+                products.slice().reverse(),
+
+            recommended:
+                products.filter(
+                    product =>
+                        [
+                            "Mobiles",
+                            "Electronics",
+                            "Fashion"
+                        ].includes(product.category)
+                )
+
+        };
+
+
+
+        /*
+         * Put products inside their
+         * respective HTML sections.
+         */
+
+        Object.entries(sections)
+            .forEach(function ([sectionId, productList]) {
+
+                const section =
+                    document.getElementById(sectionId);
+
+
+                if (section) {
+
+                    section.innerHTML =
+                        renderProductCards(
+                            productList,
+                            4
+                        );
+
+                }
+
+            });
+
+
+        /*
+         * Update cart number in header.
+         */
+
+        updateCartCount();
+
+
+    } catch (error) {
+
+        console.warn(
+            "Unable to render home products",
+            error
+        );
+
+    }
+
+};
+
+
+
+/*
+ * Whenever cart data changes,
+ * refresh homepage product information.
+ */
+
+document.addEventListener(
+    "apay:cart-updated",
+    function () {
+
+        window.renderHomeProducts();
+
+    }
+);
+
+
+
+/*
+ * Add product to cart from homepage.
+ */
+
+async function addHome(id) {
+
+    return addCart(id);
+
+}
+
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (logoutBtn) {
+
+        logoutBtn.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            // Clear logged-in customer
+            if (typeof Store !== "undefined") {
+
+                if (typeof Store.logout === "function") {
+                    Store.logout();
+                } else if (typeof Store.setUser === "function") {
+                    Store.setUser(null);
+                }
+
+            } else {
+                localStorage.removeItem("apay_user");
+                localStorage.removeItem("user");
+            }
+
+            // Go back to login page
+            window.location.href = "login.html";
+
+        });
+
+    }
+
+});
+</script>
+
+</body>
+</html>

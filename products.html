@@ -1,0 +1,570 @@
+  <!doctype html>
+  <html lang="en">
+
+  <head>
+
+      <!-- Basic Page Settings -->
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+
+      <title>Products · A₹Pay</title>
+
+
+      <!-- =========================
+          CSS FILES
+      ========================== -->
+
+      <link rel="stylesheet" href="assets/css/global.css">
+      <link rel="stylesheet" href="assets/css/navbar.css">
+      <link rel="stylesheet" href="assets/css/footer.css">
+      <link rel="stylesheet" href="assets/css/components.css">
+      <link rel="stylesheet" href="assets/css/animations.css">
+      <link rel="stylesheet" href="assets/css/responsive.css">
+      <link rel="stylesheet" href="assets/css/products.css">
+
+  </head>
+
+
+  <body>
+
+
+  <!-- =====================================================
+      HEADER / NAVIGATION BAR
+  ====================================================== -->
+
+  <header class="navbar" data-navbar>
+
+      <div class="container nav-inner">
+        <!-- A₹Pay Logo -->
+
+        <a class="brand" href="index.html">
+
+            <span class="brand-mark">₹</span>
+            A₹Bazaar
+
+        </a>
+
+
+          <!-- =========================
+              SEARCH BAR
+          ========================== -->
+
+          <form class="search-box" id="globalSearch">
+
+              <input
+                  id="globalSearchInput"
+                  type="text"
+                  placeholder="Search for products, brands and more..."
+              >
+
+              <button type="submit">
+                  🔍
+              </button>
+
+          </form>
+
+
+          <!-- =========================
+              RIGHT SIDE NAVIGATION
+          ========================== -->
+
+          <div class="nav-actions">
+
+
+             
+            <!-- Account / Profile Menu -->
+<div class="nav-dropdown">
+
+    <button
+        class="nav-btn white"
+        id="accountBtn"
+        type="button"
+        aria-haspopup="true"
+        aria-expanded="false"
+    >
+        Login ▾
+    </button>
+
+    <div class="dropdown-menu" id="accountMenu">
+
+        <!-- Login / Registration -->
+        <a href="login.html">
+            🔐 Login
+        </a>
+
+        <a href="register.html">
+            📝 New Customer? Sign Up
+        </a>
+
+        <hr>
+
+        <!-- Customer Options -->
+        <a href="account/profile.html">
+            👤 My Profile
+        </a>
+
+        <a href="account/orders.html">
+            📦 My Orders
+        </a>
+
+        <a href="account/coupons.html">
+            🎟️ My Coupons
+        </a>
+
+        <a href="account/wishlist.html">
+            ❤️ My Wishlist
+        </a>
+
+        <hr>
+
+        <!-- Logout -->
+        <a href="#" id="logoutBtn">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+
+                <a class="nav-btn" href="cart.html">
+
+                    🛒 Cart
+
+                    <span data-cart-count>
+                        0
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+      <!-- =================================================
+          MAIN CATEGORY NAVIGATION
+      ================================================== -->
+
+      <nav class="nav-main-links">
+
+          <div class="container">
+
+              <a href="index.html">
+                  Home
+              </a>
+
+              <a href="products.html?category=Fashion">
+                  Fashion
+              </a>
+
+              <a href="products.html?category=Mobiles">
+                  Mobiles
+              </a>
+
+              <a href="products.html?category=Electronics">
+                  Electronics
+              </a>
+
+              <a href="products.html?category=Beauty">
+                  Beauty
+              </a>
+
+              <a href="products.html?category=Home">
+                  Home &amp; Kitchen
+              </a>
+
+              <a href="products.html?category=Books">
+                  Books
+              </a>
+
+          </div>
+
+      </nav>
+
+  </header>
+
+
+  <!-- =====================================================
+      PRODUCTS PAGE
+  ====================================================== -->
+
+  <main class="page">
+
+      <div class="container">
+
+
+          <!-- Page Heading -->
+
+          <div class="eyebrow">
+              A₹Pay Store
+          </div>
+
+          <h1 id="productsTitle">
+              All Products
+          </h1>
+
+          <p
+              class="muted"
+              id="productsDescription"
+          >
+              Choose a category or product and continue
+              to the payment demonstration.
+          </p>
+          <!-- =================================================
+              SEARCH AND CATEGORY FILTER
+          ================================================== -->
+
+          <div class="filters">
+
+
+              <!-- Product Search -->
+
+              <input
+                  id="search"
+                  type="text"
+                  placeholder="Search products, brands and more..."
+              >
+
+
+              <!-- Category Filter -->
+
+              <select id="category">
+
+                  <option value="">
+                      All Categories
+                  </option>
+
+                  <option>
+                      Fashion
+                  </option>
+
+                  <option>
+                      Mobiles
+                  </option>
+
+                  <option>
+                      Electronics
+                  </option>
+
+                  <option>
+                      Beauty
+                  </option>
+
+                  <option>
+                      Home
+                  </option>
+
+                  <option>
+                      Books
+                  </option>
+
+              </select>
+
+          </div>
+
+          <!-- =================================================
+              PRODUCTS WILL BE LOADED HERE
+          ================================================== -->
+
+          <div
+              id="productGrid"
+              class="grid three product-grid"
+          ></div>
+
+
+      </div>
+
+  </main>
+
+
+
+  <!-- =====================================================
+      FOOTER
+  ====================================================== -->
+
+  <footer class="footer" data-footer>
+
+      <div class="container">
+
+          <div class="footer-grid">
+
+
+              <!-- =========================
+                  ABOUT A₹PAY
+              ========================== -->
+
+              <div class="footer-brand">
+
+                  <div class="footer-logo">
+
+                      <span class="brand-mark">
+                          ₹
+                      </span>
+
+                      <strong>
+                          A₹Bazaar
+                      </strong>
+
+                  </div>
+
+                  <p>
+                      Educational ecommerce and
+                      payment-gateway simulation
+                      for understanding the complete
+                      online payment lifecycle.
+                  </p>
+
+                  <span class="footer-demo-badge">
+                      Academic Demo · No real payment
+                  </span>
+
+              </div>
+
+
+
+              <!-- =========================
+                  SHOP LINKS
+              ========================== -->
+
+              <div>
+
+                  <h3>
+                      Shop
+                  </h3>
+
+                  <a href="index.html">
+                      Home
+                  </a>
+
+                  <a href="products.html">
+                      All Products
+                  </a>
+
+                  <a href="products.html?category=Fashion">
+                      Fashion
+                  </a>
+
+                  <a href="products.html?category=Mobiles">
+                      Mobiles
+                  </a>
+
+                  <a href="products.html?category=Electronics">
+                      Electronics
+                  </a>
+
+                  <a href="cart.html">
+                      Cart
+                  </a>
+
+              </div>
+
+
+
+              <!-- =========================
+                  CUSTOMER LINKS
+              ========================== -->
+
+              <div>
+
+                  <h3>
+                      Customer
+                  </h3>
+
+                  <a href="account/profile.html">
+                      Profile
+                  </a>
+
+                  <a href="account/orders.html">
+                      My Orders
+                  </a>
+
+                  <a href="account/cards.html">
+                      My Cards
+                  </a>
+
+                  <a href="account/wishlist.html">
+                      Wishlist
+                  </a>
+
+                  <a href="account/customer-care.html">
+                      Customer Care
+                  </a>
+
+              </div>
+
+
+
+              <!-- =========================
+                  PAYMENT & ADMIN LINKS
+              ========================== -->
+
+              <div>
+
+                  <h3>
+                      Payment &amp; Admin
+                  </h3>
+
+                  <a href="gateway/workflow.html">
+                      Payment Flow
+                  </a>
+
+                  <a href="gateway/payment-method.html">
+                      Payment Methods
+                  </a>
+
+                  <a href="dashboard/login.html">
+                      A₹Pay Admin
+                  </a>
+
+                  <a href="dashboard/transactions.html">
+                      Transactions
+                  </a>
+
+                  <a href="dashboard/analytics.html">
+                      Analytics
+                  </a>
+
+                  <a href="dashboard/settlement.html">
+                      Settlement
+                  </a>
+
+              </div>
+
+          </div>
+
+
+
+          <!-- =========================
+              FOOTER BOTTOM
+          ========================== -->
+
+          <div class="footer-bottom">
+
+              <span>
+                  © 2026 A₹Pay · Final Year Semester Project
+              </span>
+
+              <span>
+                  Simulation only · No real money is processed
+              </span>
+
+          </div>
+
+      </div>
+
+  </footer>
+
+
+
+  <!-- =====================================================
+      JAVASCRIPT
+  ====================================================== -->
+
+  <script>
+
+      /*
+      * This tells the JavaScript files
+      * that this page is running from
+      * the main project folder.
+      */
+
+      window.APP_ROOT = "";
+
+  </script>
+
+
+  <!-- Local Storage / Cart Management -->
+
+  <script src="assets/js/storage.js"></script>
+
+
+  <!-- Product API / Dummy Product Data -->
+
+  <script src="assets/js/api.js"></script>
+
+
+  <!-- Login and Registration Management -->
+
+  <script src="assets/js/auth.js"></script>
+
+
+  <!-- Common Application Functions -->
+
+  <script src="assets/js/app.js"></script>
+
+
+  <!-- Product Page Functions -->
+
+  <script src="assets/js/products.js"></script>
+
+
+
+  <!-- =====================================================
+      LOGOUT FUNCTION
+  ====================================================== -->
+
+  <script>
+
+  document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+
+          const logoutBtn =
+              document.getElementById("logoutBtn");
+
+
+          if (logoutBtn) {
+
+              logoutBtn.addEventListener(
+                  "click",
+                  function (event) {
+
+                      event.preventDefault();
+
+
+                      /*
+                      * Clear logged-in user
+                      */
+
+                      if (
+                          typeof Store !== "undefined" &&
+                          typeof Store.logout === "function"
+                      ) {
+
+                          Store.logout();
+
+                      } else {
+
+                          localStorage.removeItem(
+                              "apay_user"
+                          );
+
+                          localStorage.removeItem(
+                              "user"
+                          );
+
+                      }
+
+
+                      /*
+                      * Return user to login page
+                      */
+
+                      window.location.href =
+                          "login.html";
+
+                  }
+              );
+
+          }
+
+      }
+  );
+
+  </script>
+
+
+  </body>
+
+  </html>

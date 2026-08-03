@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Checkout · A₹Pay</title>
+
+    <link rel="icon" href="assets/icons/favicon.ico">
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/checkout.css">
+
+</head>
+
+<body>
+
+<header class="navbar" data-navbar></header>
+
+
+<main class="page">
+
+    <div class="container checkout-demo">
+
+
+        <!-- Checkout Steps -->
+
+        <div class="checkout-steps">
+
+            <div class="active">
+                <b>✓</b>
+                <span>Address</span>
+            </div>
+
+            <div class="active">
+                <b>2</b>
+                <span>Order Summary</span>
+            </div>
+
+            <div>
+                <b>3</b>
+                <span>Payment</span>
+            </div>
+
+        </div>
+
+
+        <div class="checkout-layout">
+
+
+            <!-- Left Side -->
+
+            <section>
+
+                <form class="card checkout-address" id="checkoutForm">
+
+
+                    <!-- Delivery Address -->
+
+                    <div class="section-title">
+
+                        <h2>Deliver to</h2>
+
+                        <span class="demo-tag">
+                            DEMO
+                        </span>
+
+                    </div>
+
+
+                    <div class="address-preview">
+
+                        <strong id="previewName">
+                            Demo Customer
+                        </strong>
+
+                        <span>
+                            WORK
+                        </span>
+
+                        <p id="previewAddress">
+                            Demo address will be used for this simulation.
+                        </p>
+
+                        <small id="previewEmail">
+                            customer@example.com
+                        </small>
+
+                    </div>
+
+
+                    <!-- Customer Details -->
+
+                    <div class="form-grid">
+
+                        <div>
+
+                            <label>
+                                Full name
+                            </label>
+
+                            <input
+                                id="customerName"
+                                required
+                                value="Demo Customer"
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label>
+                                Email
+                            </label>
+
+                            <input
+                                id="email"
+                                type="email"
+                                required
+                                value="customer@example.com"
+                            >
+
+                        </div>
+
+
+                        <div class="full">
+
+                            <label>
+                                Delivery address
+                            </label>
+
+                            <input
+                                id="address"
+                                required
+                                value="Demo Address, India"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Order Summary -->
+
+                    <div class="section-title">
+
+                        <h2>
+                            Order Summary
+                        </h2>
+
+                    </div>
+
+
+                    <div id="checkoutItems"></div>
+
+
+                    <!-- Continue Button -->
+
+                    <button
+                        class="btn btn-primary btn-block"
+                        type="submit"
+                    >
+                        Continue to Payment
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Right Side -->
+
+            <aside>
+
+
+                <!-- Price Details -->
+
+                <div class="card price-panel">
+
+                    <h2>
+                        Price Details
+                    </h2>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            MRP (incl. all taxes)
+                        </span>
+
+                        <strong id="mrp"></strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Platform Fee
+                        </span>
+
+                        <strong>
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row discount">
+
+                        <span>
+                            Demo Discount
+                        </span>
+
+                        <strong id="discount">
+                            −₹0
+                        </strong>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <div class="summary-row total">
+
+                        <span>
+                            Total Amount
+                        </span>
+
+                        <strong id="checkoutTotal"></strong>
+
+                    </div>
+
+
+                    <div class="save-box">
+
+                        ✓ This is a browser-only academic simulation.
+
+                    </div>
+
+                </div>
+
+
+                <!-- What Happens Next -->
+
+                <div class="card learn-panel">
+
+                    <h3>
+                        What happens next?
+                    </h3>
+
+                    <p>
+                        After you continue, A₹Pay creates a
+                        <b>payment request</b>, lets you choose a method,
+                        performs verification, and then shows the gateway
+                        processing stages.
+                    </p>
+
+                </div>
+
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- Footer -->
+
+<footer class="footer" data-footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <!-- About A₹Pay -->
+
+            <div class="footer-brand">
+
+                <div class="footer-logo">
+
+                    <span class="brand-mark">
+                        ₹
+                    </span>
+
+                    <strong>
+                        A₹Bazaar
+                    </strong>
+
+                </div>
+
+                <p>
+                    Educational ecommerce and payment-gateway simulation
+                    for understanding the complete online payment lifecycle.
+                </p>
+
+                <span class="footer-demo-badge">
+                    Academic Demo · No real payment
+                </span>
+
+            </div>
+
+
+            <!-- Shop -->
+
+            <div>
+
+                <h3>
+                    Shop
+                </h3>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="products.html">
+                    All Products
+                </a>
+
+                <a href="products.html?category=Fashion">
+                    Fashion
+                </a>
+
+                <a href="products.html?category=Mobiles">
+                    Mobiles
+                </a>
+
+                <a href="products.html?category=Electronics">
+                    Electronics
+                </a>
+
+                <a href="cart.html">
+                    Cart
+                </a>
+
+            </div>
+
+
+            <!-- Customer -->
+
+            <div>
+
+                <h3>
+                    Customer
+                </h3>
+
+                <a href="account/profile.html">
+                    Profile
+                </a>
+
+                <a href="account/orders.html">
+                    My Orders
+                </a>
+
+                <a href="account/cards.html">
+                    My Cards
+                </a>
+
+                <a href="account/wishlist.html">
+                    Wishlist
+                </a>
+
+                <a href="account/customer-care.html">
+                    Customer Care
+                </a>
+
+            </div>
+
+
+            <!-- Payment & Admin -->
+
+            <div>
+
+                <h3>
+                    Payment & Admin
+                </h3>
+
+                <a href="gateway/workflow.html">
+                    Payment Flow
+                </a>
+
+                <a href="gateway/payment-method.html">
+                    Payment Methods
+                </a>
+
+                <a href="dashboard/login.html">
+                    A₹Pay Admin
+                </a>
+
+                <a href="dashboard/transactions.html">
+                    Transactions
+                </a>
+
+                <a href="dashboard/analytics.html">
+                    Analytics
+                </a>
+
+                <a href="dashboard/settlement.html">
+                    Settlement
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer Bottom -->
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 A₹Pay · Final Year Semester Project
+            </span>
+
+            <span>
+                Simulation only · No real money is processed
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- JavaScript -->
+
+<script>
+
+    window.APP_ROOT = "";
+
+</script>
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/checkout.js"></script>
+
+</body>
+
+</html>

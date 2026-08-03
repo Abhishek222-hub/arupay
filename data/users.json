@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "name": "Demo Customer",
+    "email": "customer@example.com",
+    "role": "customer"
+  },
+  {
+    "id": 2,
+    "name": "Demo Merchant",
+    "email": "merchant@apay.test",
+    "role": "merchant"
+  }
+]

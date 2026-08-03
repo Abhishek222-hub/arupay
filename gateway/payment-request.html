@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Payment Request · A₹Pay</title>
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/navbar.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/gateway.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+</head>
+
+<body>
+
+    <main class="gateway-page">
+        <div class="container">
+
+            <div class="gateway-top">
+
+                <div class="gateway-title">
+                    <h1>Complete Payment</h1>
+                    <span class="secure-badge">🔒 Arupay Gateway</span>
+                </div>
+
+                <div class="gateway-steps">
+
+                    <div class="gateway-step active done">
+                        <div class="circle">✓</div>
+                        Payment Request
+                    </div>
+
+                    <div class="gateway-step active">
+                        <div class="circle">2</div>
+                        Payment Method
+                    </div>
+
+                    <div class="gateway-step">
+                        <div class="circle">3</div>
+                        Verification
+                    </div>
+
+                    <div class="gateway-step">
+                        <div class="circle">4</div>
+                        Processing
+                    </div>
+
+                    <div class="gateway-step">
+                        <div class="circle">5</div>
+                        Result
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="gateway-layout">
+
+                <section class="gateway-card">
+
+                    <h2>Step 2 — Confirm Payment Request</h2>
+
+                    <p class="muted">
+                        A₹Pay has received the merchant's request. Confirm the amount before selecting how you want to pay.
+                    </p>
+
+                    <div class="amount-box">
+                        <span>Total Amount</span>
+                        <br>
+                        <strong id="amount">₹0</strong>
+                    </div>
+
+                    <button
+                        class="btn btn-primary btn-block"
+                        onclick="location.href='payment-method.html'">
+                        Continue
+                    </button>
+
+                    <div class="explain-box">
+                        <strong>What is happening?</strong>
+
+                        <p>
+                            The gateway validates the order amount and creates a unique demo payment session.
+                            In a real gateway, this request would be linked to a transaction/order ID.
+                        </p>
+                    </div>
+
+                </section>
+
+                <aside class="gateway-card">
+
+                    <h3>Current stage</h3>
+
+                    <p>🟢 Merchant request received</p>
+                    <p>🟢 Order amount loaded</p>
+                    <p>🟡 Waiting for payment method</p>
+
+                </aside>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer" data-footer></footer>
+
+    <script>
+        window.APP_ROOT = "../";
+    </script>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/app.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            qs("#amount").textContent =
+                money(Store.get("apay_checkout", {}).amount || 0);
+        });
+    </script>
+
+</body>
+</html>

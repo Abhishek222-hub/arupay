@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Payment Verification · A₹Pay</title>
+
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/gateway.css">
+
+  <style>
+    .process-shell {
+      max-width: 1120px;
+      margin: 22px auto;
+    }
+
+    .process-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .process-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .data-flow {
+      position: relative;
+      border: 1px solid #e4e4ea;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(91, 69, 230, .07), transparent 38%),
+        #fafaff;
+      padding: 25px 20px 20px;
+      overflow: hidden;
+    }
+
+    .data-flow::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(91, 69, 230, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(91, 69, 230, .035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .flow-label {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .flow-label strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    .flow-label small {
+      color: var(--muted);
+    }
+
+    .flow-network {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      align-items: center;
+      gap: 20px;
+      min-height: 270px;
+    }
+
+    .system-node {
+      position: relative;
+      min-height: 150px;
+      padding: 20px 14px;
+      border: 1px solid #dedee7;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(30, 25, 60, .07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition:
+        transform .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease,
+        background .4s ease;
+    }
+
+    .system-node.active {
+      transform: translateY(-5px) scale(1.025);
+      border-color: #7660ee;
+      background: #faf9ff;
+      box-shadow:
+        0 12px 35px rgba(91, 69, 230, .18),
+        0 0 0 4px rgba(91, 69, 230, .07);
+    }
+
+    .system-node.done {
+      border-color: #bfe5c8;
+      background: #f7fcf8;
+    }
+
+    .node-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      margin-bottom: 10px;
+      background: #f0edff;
+      color: #5b45e6;
+    }
+
+    .system-node.bank .node-icon {
+      background: #eaf6ff;
+      color: #1670a9;
+    }
+
+    .system-node.merchant .node-icon {
+      background: #fff3e8;
+      color: #b85d00;
+    }
+
+    .system-node strong {
+      font-size: 15px;
+    }
+
+    .system-node small {
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .node-status {
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: #f0f0f4;
+      color: #686875;
+    }
+
+    .system-node.active .node-status {
+      background: #ece8ff;
+      color: #5b45e6;
+    }
+
+    .system-node.done .node-status {
+      background: #ddf5e3;
+      color: #16833b;
+    }
+
+    .gateway-core {
+      position: relative;
+      width: 175px;
+      height: 175px;
+      margin: auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .gateway-ring {
+      position: absolute;
+      inset: 0;
+      border: 2px dashed rgba(91, 69, 230, .35);
+      border-radius: 50%;
+      animation: rotateRing 12s linear infinite;
+    }
+
+    .gateway-ring::before,
+    .gateway-ring::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #765cf7;
+      box-shadow: 0 0 15px rgba(118, 92, 247, .7);
+    }
+
+    .gateway-ring::before {
+      top: 11px;
+      left: 50%;
+    }
+
+    .gateway-ring::after {
+      bottom: 11px;
+      right: 50%;
+    }
+
+    .gateway-core-inner {
+      position: relative;
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #5739e8, #8069fa);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      box-shadow:
+        0 14px 35px rgba(87, 57, 232, .28),
+        inset 0 0 0 5px rgba(255, 255, 255, .13);
+      transition: transform .4s ease;
+    }
+
+    .gateway-core.active .gateway-core-inner {
+      animation: gatewayPulse 1.3s ease-in-out infinite;
+    }
+
+    .gateway-core-inner .gateway-symbol {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .gateway-core-inner strong {
+      display: block;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .gateway-core-inner small {
+      opacity: .85;
+      font-size: 10px;
+    }
+
+    .connection {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      height: 72px;
+      pointer-events: none;
+    }
+
+    .connection.forward {
+      top: 76px;
+    }
+
+    .connection.return {
+      top: 145px;
+    }
+
+    .connection-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: #d9d7e6;
+    }
+
+    .connection.return .connection-line {
+      background: #c8ddeb;
+    }
+
+    .arrow-head {
+      position: absolute;
+      top: calc(50% - 6px);
+      width: 12px;
+      height: 12px;
+      border-top: 3px solid #8069fa;
+      border-right: 3px solid #8069fa;
+      transform: rotate(45deg);
+    }
+
+    .forward .arrow-head {
+      right: 0;
+    }
+
+    .return .arrow-head {
+      left: 0;
+      transform: rotate(-135deg);
+      border-color: #2385b8;
+    }
+
+    .flow-caption {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: #fff;
+      border: 1px solid #e1e1e8;
+      font-size: 10px;
+      font-weight: 800;
+      color: #635d7d;
+    }
+
+    .return .flow-caption {
+      color: #23769d;
+    }
+
+    .packet {
+      position: absolute;
+      top: calc(50% - 7px);
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #765cf7;
+      box-shadow:
+        0 0 0 4px rgba(118, 92, 247, .12),
+        0 0 18px rgba(118, 92, 247, .7);
+      opacity: 0;
+    }
+
+    .forward .packet {
+      animation: packetForward 3.2s ease-in-out infinite;
+    }
+
+    .return .packet {
+      background: #2385b8;
+      box-shadow:
+        0 0 0 4px rgba(35, 133, 184, .12),
+        0 0 18px rgba(35, 133, 184, .65);
+      animation: packetReturn 3.2s ease-in-out infinite;
+      animation-delay: 1.2s;
+    }
+
+    .flow-status {
+      position: relative;
+      z-index: 3;
+      margin-top: 20px;
+      padding: 13px 16px;
+      border-radius: 11px;
+      background: #fff;
+      border: 1px solid #e1e1e8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .live-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #765cf7;
+      box-shadow: 0 0 0 5px rgba(118, 92, 247, .1);
+      animation: livePulse 1.1s infinite;
+    }
+
+    .stage-list {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .stage {
+      position: relative;
+      padding: 14px 12px;
+      border: 1px solid #e2e2e8;
+      border-radius: 13px;
+      background: #fff;
+      opacity: .35;
+      transform: translateY(10px);
+      transition:
+        opacity .45s ease,
+        transform .45s ease,
+        border-color .45s ease,
+        box-shadow .45s ease,
+        background .45s ease;
+    }
+
+    .stage.revealed {
+      opacity: .72;
+      transform: translateY(0);
+    }
+
+    .stage.active {
+      opacity: 1;
+      transform: translateY(-3px);
+      border-color: #c8c0ff;
+      background: #faf9ff;
+      box-shadow: 0 8px 22px rgba(91, 69, 230, .12);
+    }
+
+    .stage.done {
+      opacity: 1;
+      transform: none;
+      background: #f5fbf7;
+      border-color: #bfe4c8;
+    }
+
+    .stage-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #eeeef4;
+      color: #555566;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 9px;
+    }
+
+    .stage.active .stage-icon {
+      background: #ece8ff;
+      color: #5b45e6;
+      animation: iconPulse 1.2s infinite;
+    }
+
+    .stage.done .stage-icon {
+      background: #daf4e0;
+      color: #16833b;
+    }
+
+    .stage-copy strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .stage-copy small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .result-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 35, .55);
+      display: grid;
+      place-items: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: .35s;
+    }
+
+    .result-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .result-modal {
+      background: #fff;
+      border-radius: 18px;
+      padding: 30px;
+      max-width: 420px;
+      width: calc(100% - 30px);
+      text-align: center;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .22);
+      transform: scale(.92);
+      transition: .35s;
+    }
+
+    .result-overlay.show .result-modal {
+      transform: scale(1);
+    }
+
+    .success-tick {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #e3f8e8;
+      color: #16833b;
+      font-size: 48px;
+      font-weight: 900;
+      animation: pop .6s ease;
+    }
+
+    .failure-tick {
+      background: #fff0f0;
+      color: #c62828;
+    }
+
+    @keyframes packetForward {
+      0% {
+        left: 0;
+        opacity: 0;
+        transform: scale(.7);
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        left: calc(100% - 14px);
+        opacity: 0;
+        transform: scale(.7);
+      }
+    }
+
+    @keyframes packetReturn {
+      0% {
+        left: calc(100% - 14px);
+        opacity: 0;
+        transform: scale(.7);
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        left: 0;
+        opacity: 0;
+        transform: scale(.7);
+      }
+    }
+
+    @keyframes gatewayPulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.045);
+      }
+    }
+
+    @keyframes rotateRing {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes livePulse {
+      50% {
+        opacity: .45;
+        transform: scale(.8);
+      }
+    }
+
+    @keyframes iconPulse {
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(.4);
+        opacity: 0;
+      }
+
+      70% {
+        transform: scale(1.12);
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .stage-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .flow-network {
+        gap: 10px;
+      }
+
+      .system-node {
+        padding: 14px 8px;
+      }
+
+      .gateway-core {
+        transform: scale(.9);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .process-shell {
+        margin: 10px auto;
+      }
+
+      .process-card {
+        padding: 14px;
+        border-radius: 14px;
+      }
+
+      .process-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .data-flow {
+        padding: 18px 10px 14px;
+      }
+
+      .flow-network {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 8px;
+      }
+
+      .system-node {
+        min-height: 100px;
+      }
+
+      .gateway-core {
+        width: 135px;
+        height: 135px;
+      }
+
+      .gateway-core-inner {
+        width: 100px;
+        height: 100px;
+      }
+
+      .gateway-core-inner .gateway-symbol {
+        font-size: 23px;
+      }
+
+      .connection {
+        display: none;
+      }
+
+      .stage-list {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-status {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .packet,
+      .gateway-ring,
+      .gateway-core.active .gateway-core-inner,
+      .stage.active .stage-icon,
+      .live-dot {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="gateway-page">
+
+    <div class="container process-shell">
+
+      <section class="process-card">
+
+        <div class="process-head">
+
+          <div>
+            <div class="eyebrow">A₹Pay Gateway</div>
+
+            <h1 style="margin:0;">
+              Payment Processing
+            </h1>
+
+            <p class="muted" style="margin-bottom:0;">
+              Follow the payment data as it moves through the gateway,
+              bank validation and authorization process.
+            </p>
+          </div>
+
+          <div class="secure-badge">
+            ⚙ Secure Demo Processing
+          </div>
+
+        </div>
+
+
+        <div class="data-flow">
+
+          <div class="flow-label">
+
+            <strong>
+              Live Payment Data Flow
+            </strong>
+
+            <small>
+              Request travels forward → Bank validates → Response returns to gateway
+            </small>
+
+          </div>
+
+
+          <div class="flow-network">
+
+            <div class="system-node merchant" id="merchantNode">
+
+              <div class="node-icon">
+                🛒
+              </div>
+
+              <strong>
+                Merchant
+              </strong>
+
+              <small>
+                Order & payment request
+              </small>
+
+              <span class="node-status">
+                WAITING
+              </span>
+
+            </div>
+
+
+            <div class="gateway-core" id="gatewayNode">
+
+              <div class="gateway-ring"></div>
+
+              <div class="gateway-core-inner">
+
+                <div>
+
+                  <div class="gateway-symbol">
+                    ₹
+                  </div>
+
+                  <strong>
+                    A₹Pay Gateway
+                  </strong>
+
+                  <small>
+                    Secure Processing
+                  </small>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="system-node bank" id="bankNode">
+
+              <div class="node-icon">
+                🏦
+              </div>
+
+              <strong>
+                Bank / Issuer
+              </strong>
+
+              <small>
+                Validation & authorization
+              </small>
+
+              <span class="node-status">
+                WAITING
+              </span>
+
+            </div>
+
+
+            <div class="connection forward">
+
+              <span class="flow-caption">
+                PAYMENT REQUEST →
+              </span>
+
+              <div class="connection-line"></div>
+
+              <div class="packet"></div>
+
+              <div class="arrow-head"></div>
+
+            </div>
+
+
+            <div class="connection return">
+
+              <span class="flow-caption">
+                ← AUTHORIZATION RESPONSE
+              </span>
+
+              <div class="connection-line"></div>
+
+              <div class="packet"></div>
+
+              <div class="arrow-head"></div>
+
+            </div>
+
+          </div>
+
+
+          <div class="flow-status">
+
+            <div class="live-status">
+
+              <span class="live-dot"></span>
+
+              <span>
+                Current stage:
+                <b id="status">Starting...</b>
+              </span>
+
+            </div>
+
+            <span class="muted small">
+              Amount:
+              <b id="amount">₹0</b>
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="stage-list" id="stageList">
+
+          <div class="stage">
+
+            <div class="stage-icon">
+              1
+            </div>
+
+            <div class="stage-copy">
+
+              <strong>
+                Create transaction request
+              </strong>
+
+              <small>
+                Gateway receives and creates a transaction session.
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <div class="stage">
+
+            <div class="stage-icon">
+              2
+            </div>
+
+            <div class="stage-copy">
+
+              <strong>
+                Validate payment method
+              </strong>
+
+              <small>
+                Selected UPI/card method is checked.
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <div class="stage">
+
+            <div class="stage-icon">
+              3
+            </div>
+
+            <div class="stage-copy">
+
+              <strong>
+                Verify customer authentication via bank
+              </strong>
+
+              <small>
+                Customer verification result is checked.
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <div class="stage">
+
+            <div class="stage-icon">
+              4
+            </div>
+
+            <div class="stage-copy">
+
+              <strong>
+                Receive authorization response
+              </strong>
+
+              <small>
+                Gateway receives the simulated authorization response.
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <div class="stage">
+
+            <div class="stage-icon">
+              5
+            </div>
+
+            <div class="stage-copy">
+
+              <strong>
+                Payment successfully received
+              </strong>
+
+              <small>
+                Merchant is notified and the order is recorded after authorization.
+              </small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <footer class="footer" data-footer></footer>
+
+
+  <div class="result-overlay" id="resultOverlay">
+
+    <div class="result-modal">
+
+      <div id="resultIcon" class="success-tick">
+        ✓
+      </div>
+
+      <h2 id="resultTitle">
+        Payment Successful
+      </h2>
+
+      <p id="resultText" class="muted">
+        Payment confirmation is being prepared.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <script>
+    window.APP_ROOT = '../';
+  </script>
+
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/gateway.js"></script>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      if (!Auth.requireCustomer()) return;
+
+      const c = checkout();
+
+      if (!c) {
+        location.href = '../cart.html';
+        return;
+      }
+
+      qs('#amount').textContent = money(c.amount);
+
+      const stages = [...qsa('.stage')];
+
+      const ok = Store.get('apay_otp_ok', false);
+
+      let i = 0;
+
+
+      function updateFlowVisual(stageIndex) {
+
+        const merchant = qs('#merchantNode');
+        const gateway = qs('#gatewayNode');
+        const bank = qs('#bankNode');
+
+        merchant.classList.remove('active', 'done');
+        gateway.classList.remove('active');
+        bank.classList.remove('active', 'done');
+
+
+        if (stageIndex === 0) {
+
+          merchant.classList.add('active');
+
+          merchant.querySelector('.node-status').textContent =
+            'REQUEST READY';
+
+          gateway.querySelector('.gateway-core-inner small').textContent =
+            'Receiving Request';
+
+        }
+
+
+        if (stageIndex === 1) {
+
+          merchant.classList.add('done');
+
+          gateway.classList.add('active');
+
+          merchant.querySelector('.node-status').textContent =
+            'SENT';
+
+          gateway.querySelector('.gateway-core-inner small').textContent =
+            'Validating Method';
+
+        }
+
+
+        if (stageIndex === 2) {
+
+          merchant.classList.add('done');
+
+          gateway.classList.add('active');
+
+          bank.classList.add('active');
+
+          merchant.querySelector('.node-status').textContent =
+            'SENT';
+
+          gateway.querySelector('.gateway-core-inner small').textContent =
+            'Requesting Bank';
+
+          bank.querySelector('.node-status').textContent =
+            'VERIFYING';
+
+        }
+
+
+        if (stageIndex === 3) {
+
+          merchant.classList.add('done');
+
+          bank.classList.add('done');
+
+          gateway.classList.add('active');
+
+          merchant.querySelector('.node-status').textContent =
+            'WAITING RESPONSE';
+
+          bank.querySelector('.node-status').textContent =
+            'AUTHORIZED';
+
+          gateway.querySelector('.gateway-core-inner small').textContent =
+            'Receiving Response';
+
+        }
+
+
+        if (stageIndex === 4) {
+
+          merchant.classList.add('done');
+
+          bank.classList.add('done');
+
+          gateway.classList.add('active');
+
+          merchant.querySelector('.node-status').textContent =
+            'CONFIRMED';
+
+          bank.querySelector('.node-status').textContent =
+            'RESPONSE SENT';
+
+          gateway.querySelector('.gateway-core-inner small').textContent =
+            'Payment Confirmed';
+
+        }
+
+      }
+
+
+      /*
+       * Presentation timing
+       *
+       * 1 = 5 seconds
+       * 2 = 5 seconds
+       * 3 = 6 seconds
+       * 4 = 7 seconds
+       * 5 = 6 seconds
+       * Final confirmation = 5 seconds
+       *
+       * Total visual presentation ≈ 39–42 seconds
+       */
+
+      const stageTiming = [
+        5000,
+        5000,
+        6000,
+        7000,
+        6000
+      ];
+
+
+      function run() {
+
+        if (i > 0) {
+
+          stages[i - 1].classList.remove('active');
+
+          stages[i - 1].classList.add('done');
+
+          stages[i - 1]
+            .querySelector('.stage-icon')
+            .textContent = '✓';
+
+        }
+
+
+        if (i < stages.length) {
+
+          const current = stages[i];
+
+          current.classList.add(
+            'revealed',
+            'active'
+          );
+
+
+          qs('#status').textContent =
+            current.querySelector('strong').textContent;
+
+
+          updateFlowVisual(i);
+
+
+          const wait = stageTiming[i];
+
+          i++;
+
+          setTimeout(run, wait);
+
+        } else {
+
+          updateFlowVisual(4);
+
+          qs('#status').textContent =
+            'Payment confirmation received';
+
+
+          setTimeout(() => {
+            finish(ok);
+          }, 5000);
+
+        }
+
+      }
+
+
+      function finish(success) {
+
+        const txn = createTransaction(
+          success ? 'SUCCESS' : 'FAILED',
+          Store.get('apay_method', 'UPI'),
+          Store.get('apay_method_detail', '')
+        );
+
+
+        const overlay = qs('#resultOverlay');
+
+        const icon = qs('#resultIcon');
+
+
+        if (!success) {
+
+          icon.textContent = '!';
+
+          icon.classList.add('failure-tick');
+
+
+          qs('#resultTitle').textContent =
+            'Payment Verification Failed';
+
+
+          qs('#resultText').textContent =
+            'The simulated OTP was not accepted. Opening the failed-payment result.';
+
+
+        } else {
+
+          qs('#resultTitle').textContent =
+            'Payment Successfully Received';
+
+
+          qs('#resultText').textContent =
+            'Transaction ' + txn.id +
+            ' completed. Opening confirmation...';
+
+        }
+
+
+        overlay.classList.add('show');
+
+
+        if (!success) {
+
+          setTimeout(() => {
+
+            location.href = 'failed.html';
+
+          }, 1800);
+
+          return;
+
+        }
+
+
+        setTimeout(() => {
+
+          overlay.classList.remove('show');
+
+
+          setTimeout(() => {
+
+            qs('#resultIcon')
+              .classList.remove('failure-tick');
+
+            qs('#resultIcon').textContent = '✓';
+
+
+            qs('#resultTitle').textContent =
+              'Order Confirmation';
+
+
+            qs('#resultText').textContent =
+              'Your order has been successfully confirmed. Opening your order summary...';
+
+
+            overlay.classList.add('show');
+
+
+            setTimeout(() => {
+
+              location.href = 'success.html';
+
+            }, 1000);
+
+          }, 350);
+
+        }, 1800);
+
+      }
+
+
+      run();
+
+    });
+  </script>
+
+</body>
+
+</html>

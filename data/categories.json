@@ -1,0 +1,26 @@
+[
+  {
+    "id": "fashion",
+    "name": "Fashion"
+  },
+  {
+    "id": "mobiles",
+    "name": "Mobiles"
+  },
+  {
+    "id": "electronics",
+    "name": "Electronics"
+  },
+  {
+    "id": "beauty",
+    "name": "Beauty"
+  },
+  {
+    "id": "home",
+    "name": "Home"
+  },
+  {
+    "id": "books",
+    "name": "Books"
+  }
+]

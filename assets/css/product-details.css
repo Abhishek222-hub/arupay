@@ -1,0 +1,5 @@
+
+.product-detail-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:#fff;border:1px solid #e2e2e7;border-radius:10px;padding:28px}
+.product-detail-image{min-height:450px;border-radius:10px;background:linear-gradient(135deg,#f5f3ff,#fafafa);display:grid;place-items:center;font-size:170px}
+.product-detail-info{padding:15px 10px}.product-detail-info h1{font-size:32px;margin:8px 0}.rating{font-weight:700;margin:10px 0}.rating span{font-weight:400;color:#777}.detail-desc{font-size:16px;line-height:1.7}.detail-price{font-size:30px;margin:18px 0}.discount-badge{display:inline-block;background:#e8f7ed;color:#087b35;padding:7px 10px;border-radius:6px;font-weight:700}.detail-points{border-top:1px solid #eee;border-bottom:1px solid #eee;margin:20px 0;padding:10px 0;line-height:2;color:#444}
+@media(max-width:750px){.product-detail-wrap{grid-template-columns:1fr}.product-detail-image{min-height:300px;font-size:110px}}

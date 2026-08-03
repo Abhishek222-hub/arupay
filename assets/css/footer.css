@@ -1,0 +1,123 @@
+.footer{background:linear-gradient(135deg,#14151d,#1d2030);color:#cfd2dc;padding:52px 0 20px;margin-top:auto}
+.footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.2fr;gap:34px}
+.footer h3{color:#fff;font-size:15px;margin:0 0 15px}.footer p{color:#aeb2bf;max-width:390px;line-height:1.7}
+.footer a{display:block;margin:10px 0;color:#bfc3cf;transition:.18s}.footer a:hover{color:#fff;transform:translateX(2px)}
+.footer-logo{display:flex;align-items:center;gap:10px;font-size:23px;color:#fff;margin-bottom:12px}.footer-logo .brand-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#6c4df6,#5137d8);display:grid;place-items:center;color:#fff}
+.footer-demo-badge{display:inline-flex;border:1px solid #393d4d;background:#252836;color:#cfd2dc;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700}
+.footer-bottom{border-top:1px solid #353846;margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:15px;color:#8f94a3;font-size:12px}
+@media(max-width:850px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.footer{padding:38px 0 18px}.footer-grid{grid-template-columns:1fr;gap:24px}.footer-bottom{flex-direction:column}}
+body{min-height:100vh;display:flex;flex-direction:column}
+
+/* A₹Pay professional storefront footer */
+.footer{border-top:1px solid rgba(255,255,255,.08);position:relative;z-index:2}
+.footer-grid>div{min-width:0}
+.footer-brand p{font-size:13px}
+.footer h3{letter-spacing:.01em}
+.footer a{font-size:13px;text-decoration:none}
+.footer-bottom{align-items:center}
+@media(max-width:850px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr}.footer-bottom{line-height:1.6}}
+
+/* PROFESSIONAL FOOTER POLISH — visual only */
+.footer{background:linear-gradient(135deg,#10131d 0%,#191d2c 58%,#20243a 100%);box-shadow:0 -8px 28px rgba(18,22,35,.08)}
+.footer-logo strong{letter-spacing:-.3px}
+.footer a{transition:color .18s ease,transform .18s ease,opacity .18s ease}
+.footer a:hover{transform:translateX(3px);opacity:1}
+.footer-demo-badge{box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.footer-module-logo{display:block;width:auto;height:58px;max-width:280px;object-fit:contain;object-position:left center}
+@media(max-width:560px){.footer-module-logo{height:52px;max-width:245px}}
+
+/* MODULE-SPECIFIC FOOTER BRANDING — visual-only, preserves existing markup */
+.footer-logo {
+    min-height: 58px;
+}
+
+.footer-logo > * {
+    transition: opacity 0.18s ease;
+}
+
+/* Gateway footer: use the supplied A₹Pay Gateway identity. */
+body:has(.gateway-page) .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+body:has(.gateway-page) .footer-logo > * {
+    visibility: hidden;
+}
+
+body:has(.gateway-page) .footer-logo::before {
+    content: "";
+    display: block;
+    width: 252px;
+    height: 64px;
+    background: url("../images/logo-gateway.svg") center left / contain no-repeat;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+}
+
+/* Merchant footer: use the supplied A₹Bazaar Merchant Marketplace identity. */
+body:has(.merchant-side .module-logo[src*="logo-bazaar-merchant"]) .footer-logo > * {
+    visibility: hidden;
+}
+
+body:has(.merchant-side .module-logo[src*="logo-bazaar-merchant"]) .footer-logo::before {
+    content: "";
+    display: block;
+    width: 272px;
+    height: 66px;
+    background: url("../images/logo-bazaar-merchant.svg") center left / contain no-repeat;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+}
+
+/* Admin footer: use the supplied A₹Pay Admin Console identity. */
+body:has(.merchant-side .module-logo[src*="logo-admin-console"]) .footer-logo > * {
+    visibility: hidden;
+}
+
+body:has(.merchant-side .module-logo[src*="logo-admin-console"]) .footer-logo::before {
+    content: "";
+    display: block;
+    width: 272px;
+    height: 66px;
+    background: url("../images/logo-admin-console.svg") center left / contain no-repeat;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+}
+
+@media (max-width: 560px) {
+    body:has(.gateway-page) .footer-logo::before {
+        width: 232px;
+        height: 58px;
+    }
+
+    body:has(.merchant-side .module-logo[src*="logo-bazaar-merchant"]) .footer-logo::before,
+    body:has(.merchant-side .module-logo[src*="logo-admin-console"]) .footer-logo::before {
+        width: 238px;
+        height: 58px;
+    }
+}
+
+/* Gateway result/receipt pages that intentionally use the compact page layout. */
+body:has(.receipt-page) .footer-logo > *,
+body:has(.card > #summary) .footer-logo > * {
+    visibility: hidden;
+}
+
+body:has(.receipt-page) .footer-logo::before,
+body:has(.card > #summary) .footer-logo::before {
+    content: "";
+    display: block;
+    width: 252px;
+    height: 64px;
+    background: url("../images/logo-gateway.svg") center left / contain no-repeat;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+}
+
+@media (max-width: 560px) {
+    body:has(.receipt-page) .footer-logo::before,
+    body:has(.card > #summary) .footer-logo::before {
+        width: 232px;
+        height: 58px;
+    }
+}
